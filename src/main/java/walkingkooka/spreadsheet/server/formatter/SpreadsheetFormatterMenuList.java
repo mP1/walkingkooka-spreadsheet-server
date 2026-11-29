@@ -88,12 +88,15 @@ public final class SpreadsheetFormatterMenuList extends AbstractList<Spreadsheet
     @Override
     public SpreadsheetFormatterMenuList subList(final int from,
                                                 final int to) {
-        return 0 == from && this.size() == to ?
-            this :
-            this.replaceSpreadsheetFormatterMenus(
-                this.menus.subList(
-                    from,
-                    to
+        return (SpreadsheetFormatterMenuList)
+            this.subListMaybeSame(
+                from,
+                to,
+                () -> this.replaceSpreadsheetFormatterMenus(
+                    this.menus.subList(
+                        from,
+                        to
+                    )
                 )
             );
     }
