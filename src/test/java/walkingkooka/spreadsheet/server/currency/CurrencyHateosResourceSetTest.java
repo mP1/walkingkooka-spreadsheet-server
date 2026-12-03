@@ -27,7 +27,7 @@ import walkingkooka.currency.FakeCurrencyContext;
 import walkingkooka.net.http.server.hateos.HateosResourceSetTesting2;
 import walkingkooka.text.printer.TreePrintableTesting;
 import walkingkooka.tree.json.JsonNode;
-import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
 import java.util.Currency;
@@ -41,7 +41,7 @@ import static org.junit.jupiter.api.Assertions.assertSame;
 public final class CurrencyHateosResourceSetTest implements HateosResourceSetTesting2<CurrencyHateosResourceSet, CurrencyHateosResource, CurrencyCode>,
     ImmutableSortedSetTesting<CurrencyHateosResourceSet, CurrencyHateosResource>,
     TreePrintableTesting,
-    JsonNodeMarshallerTesting<CurrencyHateosResourceSet> {
+    JsonNodeMarshallerTesting2<CurrencyHateosResourceSet> {
 
     private final static CurrencyHateosResource AUD = CurrencyHateosResource.fromCurrency(
         Currency.getInstance("AUD")

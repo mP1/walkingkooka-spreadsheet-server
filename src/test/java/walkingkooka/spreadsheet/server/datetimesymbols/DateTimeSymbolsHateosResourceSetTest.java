@@ -24,7 +24,7 @@ import walkingkooka.locale.LocaleLanguageTag;
 import walkingkooka.net.http.server.hateos.HateosResourceSetTesting2;
 import walkingkooka.text.printer.TreePrintableTesting;
 import walkingkooka.tree.json.JsonNode;
-import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
 import java.util.Arrays;
@@ -37,7 +37,7 @@ import static org.junit.jupiter.api.Assertions.assertSame;
 public final class DateTimeSymbolsHateosResourceSetTest implements HateosResourceSetTesting2<DateTimeSymbolsHateosResourceSet, DateTimeSymbolsHateosResource, LocaleLanguageTag>,
     ImmutableSortedSetTesting<DateTimeSymbolsHateosResourceSet, DateTimeSymbolsHateosResource>,
     TreePrintableTesting,
-    JsonNodeMarshallerTesting<DateTimeSymbolsHateosResourceSet> {
+    JsonNodeMarshallerTesting2<DateTimeSymbolsHateosResourceSet> {
 
     private final static DateTimeSymbolsHateosResource EN_AU = DateTimeSymbolsHateosResource.fromLocale(
         Locale.forLanguageTag("EN-AU")
