@@ -25,7 +25,7 @@ import walkingkooka.reflect.ClassTesting2;
 import walkingkooka.text.HasTextTesting;
 import walkingkooka.text.printer.TreePrintableTesting;
 import walkingkooka.tree.json.JsonNode;
-import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 import walkingkooka.util.HasLocaleTesting;
 
@@ -38,7 +38,7 @@ public final class LocaleHateosResourceTest implements HateosResourceTesting2<Lo
     HasTextTesting,
     HasLocaleTesting,
     TreePrintableTesting,
-    JsonNodeMarshallerTesting<LocaleHateosResource>,
+    JsonNodeMarshallerTesting2<LocaleHateosResource>,
     ClassTesting2<LocaleHateosResource> {
 
     private final static Locale LOCALE = Locale.forLanguageTag("EN-AU");

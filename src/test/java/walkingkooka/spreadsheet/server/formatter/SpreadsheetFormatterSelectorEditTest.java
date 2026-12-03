@@ -30,7 +30,7 @@ import walkingkooka.spreadsheet.meta.HasSpreadsheetMetadataTesting;
 import walkingkooka.test.ParseStringTesting;
 import walkingkooka.text.printer.TreePrintableTesting;
 import walkingkooka.tree.json.JsonNode;
-import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
 import java.util.List;
@@ -40,7 +40,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public final class SpreadsheetFormatterSelectorEditTest implements ParseStringTesting<SpreadsheetFormatterSelectorEdit>,
     TreePrintableTesting,
-    JsonNodeMarshallerTesting<SpreadsheetFormatterSelectorEdit>,
+    JsonNodeMarshallerTesting2<SpreadsheetFormatterSelectorEdit>,
     HasSpreadsheetMetadataTesting,
     PublicClassTesting<SpreadsheetFormatterSelectorEdit> {
 

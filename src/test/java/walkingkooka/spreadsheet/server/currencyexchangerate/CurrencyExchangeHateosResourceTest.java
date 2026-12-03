@@ -23,14 +23,14 @@ import walkingkooka.currency.CurrencyExchange;
 import walkingkooka.net.http.server.hateos.HateosResourceTesting2;
 import walkingkooka.reflect.ClassTesting2;
 import walkingkooka.tree.json.JsonNode;
-import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public final class CurrencyExchangeHateosResourceTest implements HateosResourceTesting2<CurrencyExchangeHateosResource, CurrencyExchange>,
     ComparableTesting2<CurrencyExchangeHateosResource>,
-    JsonNodeMarshallerTesting<CurrencyExchangeHateosResource>,
+    JsonNodeMarshallerTesting2<CurrencyExchangeHateosResource>,
     ClassTesting2<CurrencyExchangeHateosResource> {
 
     
