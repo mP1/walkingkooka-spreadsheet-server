@@ -3729,7 +3729,7 @@ public final class SpreadsheetHttpServerTest implements PublicClassTesting<Sprea
                 "{\n" +
                     "  \"cells\": {\n" +
                     "    \"A1\": {\n" +
-                    "      \"formula\": {},\n" +
+                    "      \"formula\": \"\",\n" +
                     "      \"output\": {\n" +
                     "        \"type\": \"text-style-node\",\n" +
                     "        \"value\": {\n" +
@@ -3775,7 +3775,7 @@ public final class SpreadsheetHttpServerTest implements PublicClassTesting<Sprea
                 "{\n" +
                     "  \"cells\": {\n" +
                     "    \"A1\": {\n" +
-                    "      \"formula\": {},\n" +
+                    "      \"formula\": \"\",\n" +
                     "      \"output\": {\n" +
                     "        \"type\": \"text-style-node\",\n" +
                     "        \"value\": {\n" +
@@ -12238,7 +12238,7 @@ public final class SpreadsheetHttpServerTest implements PublicClassTesting<Sprea
                             "          \"type\": \"spreadsheet-cell\",\n" +
                             "          \"value\": {\n" +
                             "            \"A1\": {\n" +
-                            "              \"formula\": {},\n" +
+                            "              \"formula\": \"\",\n" +
                             "              \"style\": \"color: black\"\n" +
                             "            }\n" +
                             "          }\n" +
@@ -14665,7 +14665,7 @@ public final class SpreadsheetHttpServerTest implements PublicClassTesting<Sprea
                 "{\n" +
                     "  \"cells\": {\n" +
                     "    \"A1\": {\n" +
-                    "      \"formula\": {},\n" +
+                    "      \"formula\": \"\",\n" +
                     "      \"output\": {\n" +
                     "        \"type\": \"text\",\n" +
                     "        \"value\": \"Text \"\n" +
