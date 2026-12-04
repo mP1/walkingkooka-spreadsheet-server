@@ -324,7 +324,7 @@ public final class DecimalNumberSymbolsHateosResourceSetTest implements HateosRe
             set
         );
 
-        this.marshallRoundTripTwiceAndCheck(
+        this.marshallUnmarshallTwiceAndCheck(
             DecimalNumberSymbolsHateosResourceSet.withCopy(set)
         );
     }

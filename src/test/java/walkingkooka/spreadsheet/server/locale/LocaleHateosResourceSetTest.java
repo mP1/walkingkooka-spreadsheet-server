@@ -290,7 +290,7 @@ public final class LocaleHateosResourceSetTest implements HateosResourceSetTesti
             locales
         );
 
-        this.marshallRoundTripTwiceAndCheck(
+        this.marshallUnmarshallTwiceAndCheck(
             LocaleHateosResourceSet.withCopy(locales)
         );
     }

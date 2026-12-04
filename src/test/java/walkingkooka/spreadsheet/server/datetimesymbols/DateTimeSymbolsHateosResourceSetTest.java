@@ -463,7 +463,7 @@ public final class DateTimeSymbolsHateosResourceSetTest implements HateosResourc
             set
         );
 
-        this.marshallRoundTripTwiceAndCheck(
+        this.marshallUnmarshallTwiceAndCheck(
             DateTimeSymbolsHateosResourceSet.withCopy(set)
         );
     }
