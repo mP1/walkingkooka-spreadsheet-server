@@ -24,7 +24,7 @@ import walkingkooka.locale.LocaleLanguageTag;
 import walkingkooka.net.http.server.hateos.HateosResourceSetTesting2;
 import walkingkooka.text.printer.TreePrintableTesting;
 import walkingkooka.tree.json.JsonNode;
-import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
 import java.util.Arrays;
@@ -34,10 +34,9 @@ import java.util.stream.Collectors;
 
 import static org.junit.jupiter.api.Assertions.assertSame;
 
-public final class DecimalNumberSymbolsHateosResourceSetTest implements HateosResourceSetTesting2<DecimalNumberSymbolsHateosResourceSet, DecimalNumberSymbolsHateosResource, LocaleLanguageTag>,
+public final class DecimalNumberSymbolsHateosResourceSetTest implements HateosResourceSetTesting2<DecimalNumberSymbolsHateosResourceSet, DecimalNumberSymbolsHateosResource, LocaleLanguageTag, JsonNodeMarshallUnmarshallContext>,
     ImmutableSortedSetTesting<DecimalNumberSymbolsHateosResourceSet, DecimalNumberSymbolsHateosResource>,
-    TreePrintableTesting,
-    JsonNodeMarshallerUnmarshallerTesting<DecimalNumberSymbolsHateosResourceSet> {
+    TreePrintableTesting {
 
     private final static DecimalNumberSymbolsHateosResource EN_AU = DecimalNumberSymbolsHateosResource.fromLocale(
         Locale.forLanguageTag("EN-AU")
@@ -341,6 +340,11 @@ public final class DecimalNumberSymbolsHateosResourceSetTest implements HateosRe
     @Override
     public DecimalNumberSymbolsHateosResourceSet createJsonNodeMarshallingValue() {
         return this.createSet();
+    }
+
+    @Override
+    public JsonNodeMarshallUnmarshallContext createContext() {
+        return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT;
     }
 
     // class............................................................................................................

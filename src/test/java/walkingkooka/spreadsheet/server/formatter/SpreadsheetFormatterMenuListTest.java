@@ -24,6 +24,7 @@ import walkingkooka.collect.list.Lists;
 import walkingkooka.reflect.PublicClassTesting;
 import walkingkooka.spreadsheet.format.provider.SpreadsheetFormatterSelector;
 import walkingkooka.tree.json.JsonNode;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
@@ -32,7 +33,7 @@ import java.util.List;
 public class SpreadsheetFormatterMenuListTest implements ListTesting2<SpreadsheetFormatterMenuList, SpreadsheetFormatterMenu>,
     PublicClassTesting<SpreadsheetFormatterMenuList>,
     ImmutableListTesting<SpreadsheetFormatterMenuList, SpreadsheetFormatterMenu>,
-    JsonNodeMarshallerUnmarshallerTesting<SpreadsheetFormatterMenuList> {
+    JsonNodeMarshallerUnmarshallerTesting<SpreadsheetFormatterMenuList, JsonNodeMarshallUnmarshallContext> {
 
     private final static SpreadsheetFormatterMenu MENU1 = SpreadsheetFormatterMenu.with(
         "Formatter-111",
@@ -221,6 +222,11 @@ public class SpreadsheetFormatterMenuListTest implements ListTesting2<Spreadshee
     @Override
     public SpreadsheetFormatterMenuList createJsonNodeMarshallingValue() {
         return this.createList();
+    }
+
+    @Override
+    public JsonNodeMarshallUnmarshallContext createContext() {
+        return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT;
     }
 
     // firstOrEmpty.....................................................................................................

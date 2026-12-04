@@ -25,9 +25,8 @@ import walkingkooka.locale.LocaleLanguageTag;
 import walkingkooka.net.http.server.hateos.HateosResourceTesting2;
 import walkingkooka.reflect.ClassTesting2;
 import walkingkooka.text.HasTextTesting;
-import walkingkooka.text.printer.TreePrintableTesting;
 import walkingkooka.tree.json.JsonNode;
-import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
 import java.text.DateFormatSymbols;
@@ -36,12 +35,10 @@ import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
-public final class DateTimeSymbolsHateosResourceTest implements HateosResourceTesting2<DateTimeSymbolsHateosResource, LocaleLanguageTag>,
+public final class DateTimeSymbolsHateosResourceTest implements HateosResourceTesting2<DateTimeSymbolsHateosResource, LocaleLanguageTag, JsonNodeMarshallUnmarshallContext>,
     ComparableTesting2<DateTimeSymbolsHateosResource>,
-    TreePrintableTesting,
     HasDateTimeSymbolsTesting,
     HasTextTesting,
-    JsonNodeMarshallerUnmarshallerTesting<DateTimeSymbolsHateosResource>,
     ClassTesting2<DateTimeSymbolsHateosResource> {
 
     private final static Locale LOCALE = Locale.forLanguageTag("EN-AU");
@@ -295,6 +292,11 @@ public final class DateTimeSymbolsHateosResourceTest implements HateosResourceTe
     @Override
     public DateTimeSymbolsHateosResource createJsonNodeMarshallingValue() {
         return this.createHateosResource();
+    }
+
+    @Override
+    public JsonNodeMarshallUnmarshallContext createContext() {
+        return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT;
     }
 
     // class............................................................................................................

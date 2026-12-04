@@ -23,9 +23,8 @@ import walkingkooka.locale.LocaleLanguageTag;
 import walkingkooka.net.http.server.hateos.HateosResourceTesting2;
 import walkingkooka.reflect.ClassTesting2;
 import walkingkooka.text.HasTextTesting;
-import walkingkooka.text.printer.TreePrintableTesting;
 import walkingkooka.tree.json.JsonNode;
-import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 import walkingkooka.util.HasLocaleTesting;
 
@@ -33,12 +32,10 @@ import java.util.Locale;
 
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
-public final class LocaleHateosResourceTest implements HateosResourceTesting2<LocaleHateosResource, LocaleLanguageTag>,
+public final class LocaleHateosResourceTest implements HateosResourceTesting2<LocaleHateosResource, LocaleLanguageTag, JsonNodeMarshallUnmarshallContext>,
     ComparableTesting2<LocaleHateosResource>,
     HasTextTesting,
     HasLocaleTesting,
-    TreePrintableTesting,
-    JsonNodeMarshallerUnmarshallerTesting<LocaleHateosResource>,
     ClassTesting2<LocaleHateosResource> {
 
     private final static Locale LOCALE = Locale.forLanguageTag("EN-AU");
@@ -176,6 +173,11 @@ public final class LocaleHateosResourceTest implements HateosResourceTesting2<Lo
     @Override
     public LocaleHateosResource createJsonNodeMarshallingValue() {
         return this.createHateosResource();
+    }
+
+    @Override
+    public JsonNodeMarshallUnmarshallContext createContext() {
+        return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT;
     }
 
     // class............................................................................................................
