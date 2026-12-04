@@ -278,7 +278,7 @@ public final class CurrencyHateosResourceSetTest implements HateosResourceSetTes
             currencies
         );
 
-        this.marshallRoundTripTwiceAndCheck(
+        this.marshallUnmarshallTwiceAndCheck(
             CurrencyHateosResourceSet.withCopy(currencies)
         );
     }
