@@ -288,6 +288,11 @@ public final class SpreadsheetFormatterMenuTest implements PluginSelectorMenuLik
     }
 
     @Override
+    public Class<SpreadsheetFormatterMenu> jsonNodeMarshallingValueType() {
+        return this.type();
+    }
+
+    @Override
     public JsonNodeMarshallUnmarshallContext createContext() {
         return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT;
     }

@@ -623,6 +623,11 @@ public final class SpreadsheetParserSelectorEditTest implements ParseStringTesti
     }
 
     @Override
+    public Class<SpreadsheetParserSelectorEdit> jsonNodeMarshallingValueType() {
+        return this.type();
+    }
+
+    @Override
     public JsonNodeMarshallUnmarshallContext createContext() {
         return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT;
     }
