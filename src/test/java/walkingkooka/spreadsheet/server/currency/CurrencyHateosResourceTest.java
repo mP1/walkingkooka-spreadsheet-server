@@ -26,7 +26,7 @@ import walkingkooka.reflect.ClassTesting2;
 import walkingkooka.text.HasTextTesting;
 import walkingkooka.text.printer.TreePrintableTesting;
 import walkingkooka.tree.json.JsonNode;
-import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
 import java.util.Currency;
@@ -38,7 +38,7 @@ public final class CurrencyHateosResourceTest implements HateosResourceTesting2<
     HasTextTesting,
     HasCurrencyTesting,
     TreePrintableTesting,
-    JsonNodeMarshallerTesting2<CurrencyHateosResource>,
+    JsonNodeMarshallerUnmarshallerTesting<CurrencyHateosResource>,
     ClassTesting2<CurrencyHateosResource> {
 
     private final static Currency CURRENCY = Currency.getInstance("AUD");
