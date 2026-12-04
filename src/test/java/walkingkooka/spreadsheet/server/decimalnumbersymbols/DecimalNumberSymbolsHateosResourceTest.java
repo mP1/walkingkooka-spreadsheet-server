@@ -26,7 +26,7 @@ import walkingkooka.reflect.ClassTesting2;
 import walkingkooka.text.HasTextTesting;
 import walkingkooka.text.printer.TreePrintableTesting;
 import walkingkooka.tree.json.JsonNode;
-import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
 import java.text.DecimalFormatSymbols;
@@ -39,7 +39,7 @@ public final class DecimalNumberSymbolsHateosResourceTest implements HateosResou
     ComparableTesting2<DecimalNumberSymbolsHateosResource>,
     HasTextTesting,
     TreePrintableTesting,
-    JsonNodeMarshallerTesting2<DecimalNumberSymbolsHateosResource>,
+    JsonNodeMarshallerUnmarshallerTesting<DecimalNumberSymbolsHateosResource>,
     ClassTesting2<DecimalNumberSymbolsHateosResource> {
 
     private final static Locale LOCALE = Locale.forLanguageTag("EN-AU");
