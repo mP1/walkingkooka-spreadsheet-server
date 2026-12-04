@@ -26,19 +26,18 @@ import walkingkooka.reflect.ClassTesting2;
 import walkingkooka.text.HasTextTesting;
 import walkingkooka.text.printer.TreePrintableTesting;
 import walkingkooka.tree.json.JsonNode;
-import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
 import java.util.Currency;
 
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
-public final class CurrencyHateosResourceTest implements HateosResourceTesting2<CurrencyHateosResource, CurrencyCode>,
+public final class CurrencyHateosResourceTest implements HateosResourceTesting2<CurrencyHateosResource, CurrencyCode, JsonNodeMarshallUnmarshallContext>,
     ComparableTesting2<CurrencyHateosResource>,
     HasTextTesting,
     HasCurrencyTesting,
     TreePrintableTesting,
-    JsonNodeMarshallerUnmarshallerTesting<CurrencyHateosResource>,
     ClassTesting2<CurrencyHateosResource> {
 
     private final static Currency CURRENCY = Currency.getInstance("AUD");
@@ -177,6 +176,11 @@ public final class CurrencyHateosResourceTest implements HateosResourceTesting2<
     @Override
     public CurrencyHateosResource createJsonNodeMarshallingValue() {
         return this.createHateosResource();
+    }
+
+    @Override
+    public JsonNodeMarshallUnmarshallContext createContext() {
+        return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT;
     }
 
     // class............................................................................................................

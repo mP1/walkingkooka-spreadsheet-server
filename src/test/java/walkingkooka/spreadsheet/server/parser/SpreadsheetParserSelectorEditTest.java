@@ -31,6 +31,7 @@ import walkingkooka.spreadsheet.parser.provider.SpreadsheetParserSelectorTokenAl
 import walkingkooka.test.ParseStringTesting;
 import walkingkooka.text.printer.TreePrintableTesting;
 import walkingkooka.tree.json.JsonNode;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
@@ -41,7 +42,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public final class SpreadsheetParserSelectorEditTest implements ParseStringTesting<SpreadsheetParserSelectorEdit>,
     TreePrintableTesting,
-    JsonNodeMarshallerUnmarshallerTesting<SpreadsheetParserSelectorEdit>,
+    JsonNodeMarshallerUnmarshallerTesting<SpreadsheetParserSelectorEdit, JsonNodeMarshallUnmarshallContext>,
     HasSpreadsheetMetadataTesting,
     PublicClassTesting<SpreadsheetParserSelectorEdit> {
 
@@ -619,6 +620,11 @@ public final class SpreadsheetParserSelectorEditTest implements ParseStringTesti
     @Override
     public SpreadsheetParserSelectorEdit createJsonNodeMarshallingValue() {
         return this.parseString("date dd/mm/yyyy");
+    }
+
+    @Override
+    public JsonNodeMarshallUnmarshallContext createContext() {
+        return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT;
     }
 
     // class............................................................................................................

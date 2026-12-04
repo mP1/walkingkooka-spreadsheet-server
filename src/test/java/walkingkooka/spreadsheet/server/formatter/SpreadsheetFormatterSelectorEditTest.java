@@ -30,6 +30,7 @@ import walkingkooka.spreadsheet.meta.HasSpreadsheetMetadataTesting;
 import walkingkooka.test.ParseStringTesting;
 import walkingkooka.text.printer.TreePrintableTesting;
 import walkingkooka.tree.json.JsonNode;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
@@ -40,7 +41,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public final class SpreadsheetFormatterSelectorEditTest implements ParseStringTesting<SpreadsheetFormatterSelectorEdit>,
     TreePrintableTesting,
-    JsonNodeMarshallerUnmarshallerTesting<SpreadsheetFormatterSelectorEdit>,
+    JsonNodeMarshallerUnmarshallerTesting<SpreadsheetFormatterSelectorEdit, JsonNodeMarshallUnmarshallContext>,
     HasSpreadsheetMetadataTesting,
     PublicClassTesting<SpreadsheetFormatterSelectorEdit> {
 
@@ -634,6 +635,11 @@ public final class SpreadsheetFormatterSelectorEditTest implements ParseStringTe
     @Override
     public SpreadsheetFormatterSelectorEdit createJsonNodeMarshallingValue() {
         return this.parseString(SpreadsheetFormatterName.DATE + " dd/mm/yyyy");
+    }
+
+    @Override
+    public JsonNodeMarshallUnmarshallContext createContext() {
+        return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT;
     }
 
     // class............................................................................................................

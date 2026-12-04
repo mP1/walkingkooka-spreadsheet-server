@@ -22,9 +22,8 @@ import walkingkooka.collect.set.ImmutableSortedSetTesting;
 import walkingkooka.collect.set.SortedSets;
 import walkingkooka.locale.LocaleLanguageTag;
 import walkingkooka.net.http.server.hateos.HateosResourceSetTesting2;
-import walkingkooka.text.printer.TreePrintableTesting;
 import walkingkooka.tree.json.JsonNode;
-import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
 import java.util.Arrays;
@@ -34,10 +33,8 @@ import java.util.stream.Collectors;
 
 import static org.junit.jupiter.api.Assertions.assertSame;
 
-public final class DateTimeSymbolsHateosResourceSetTest implements HateosResourceSetTesting2<DateTimeSymbolsHateosResourceSet, DateTimeSymbolsHateosResource, LocaleLanguageTag>,
-    ImmutableSortedSetTesting<DateTimeSymbolsHateosResourceSet, DateTimeSymbolsHateosResource>,
-    TreePrintableTesting,
-    JsonNodeMarshallerUnmarshallerTesting<DateTimeSymbolsHateosResourceSet> {
+public final class DateTimeSymbolsHateosResourceSetTest implements HateosResourceSetTesting2<DateTimeSymbolsHateosResourceSet, DateTimeSymbolsHateosResource, LocaleLanguageTag, JsonNodeMarshallUnmarshallContext>,
+    ImmutableSortedSetTesting<DateTimeSymbolsHateosResourceSet, DateTimeSymbolsHateosResource> {
 
     private final static DateTimeSymbolsHateosResource EN_AU = DateTimeSymbolsHateosResource.fromLocale(
         Locale.forLanguageTag("EN-AU")
@@ -480,6 +477,11 @@ public final class DateTimeSymbolsHateosResourceSetTest implements HateosResourc
     @Override
     public DateTimeSymbolsHateosResourceSet createJsonNodeMarshallingValue() {
         return this.createSet();
+    }
+
+    @Override
+    public JsonNodeMarshallUnmarshallContext createContext() {
+        return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT;
     }
 
     // class............................................................................................................
