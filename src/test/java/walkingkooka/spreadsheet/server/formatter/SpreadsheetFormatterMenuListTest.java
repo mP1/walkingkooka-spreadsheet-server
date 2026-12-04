@@ -225,6 +225,11 @@ public class SpreadsheetFormatterMenuListTest implements ListTesting2<Spreadshee
     }
 
     @Override
+    public Class<SpreadsheetFormatterMenuList> jsonNodeMarshallingValueType() {
+        return this.type();
+    }
+
+    @Override
     public JsonNodeMarshallUnmarshallContext createContext() {
         return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT;
     }
