@@ -21,7 +21,7 @@ import org.junit.jupiter.api.Test;
 import walkingkooka.compare.ComparableTesting2;
 import walkingkooka.locale.LocaleLanguageTag;
 import walkingkooka.net.http.server.hateos.HateosResourceTesting2;
-import walkingkooka.reflect.ClassTesting2;
+import walkingkooka.reflect.PublicClassTesting;
 import walkingkooka.text.HasTextTesting;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
@@ -42,7 +42,7 @@ public final class LocaleHateosResourceTest implements HateosResourceTesting2<Lo
     ComparableTesting2<LocaleHateosResource>,
     HasTextTesting,
     HasLocaleTesting,
-    ClassTesting2<LocaleHateosResource> {
+    PublicClassTesting<LocaleHateosResource> {
 
     private final static LocaleLanguageTag LOCALE_TAG = LocaleLanguageTag.fromLocale(LOCALE);
 
