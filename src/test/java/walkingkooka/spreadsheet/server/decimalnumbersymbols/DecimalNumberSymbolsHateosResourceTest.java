@@ -23,7 +23,7 @@ import walkingkooka.locale.LocaleLanguageTag;
 import walkingkooka.math.DecimalNumberSymbols;
 import walkingkooka.math.HasDecimalNumberSymbolsTesting;
 import walkingkooka.net.http.server.hateos.HateosResourceTesting2;
-import walkingkooka.reflect.ClassTesting2;
+import walkingkooka.reflect.PublicClassTesting;
 import walkingkooka.text.HasTextTesting;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
@@ -45,7 +45,7 @@ public final class DecimalNumberSymbolsHateosResourceTest implements HateosResou
     ComparableTesting2<DecimalNumberSymbolsHateosResource>,
     HasDecimalNumberSymbolsTesting,
     HasTextTesting,
-    ClassTesting2<DecimalNumberSymbolsHateosResource> {
+    PublicClassTesting<DecimalNumberSymbolsHateosResource> {
 
     private final static LocaleLanguageTag LOCALE_TAG = LocaleLanguageTag.fromLocale(LOCALE);
 
