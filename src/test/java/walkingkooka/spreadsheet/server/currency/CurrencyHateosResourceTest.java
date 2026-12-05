@@ -46,10 +46,6 @@ public final class CurrencyHateosResourceTest implements HateosResourceTesting2<
     TreePrintableTesting,
     ClassTesting2<CurrencyHateosResource> {
 
-    private final static Currency CURRENCY = Currency.getInstance("AUD");
-
-    private final static CurrencyCode CURRENCY_CODE = CurrencyCode.fromCurrency(CURRENCY);
-
     private final static String TEXT = "Australian Dollar";
 
     @Test
