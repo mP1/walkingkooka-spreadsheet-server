@@ -47,8 +47,6 @@ public final class DateTimeSymbolsHateosResourceTest implements HateosResourceTe
     HasTextTesting,
     PublicClassTesting<DateTimeSymbolsHateosResource> {
 
-    private final static Locale LOCALE = Locale.forLanguageTag("EN-AU");
-
     private final static LocaleLanguageTag LOCALE_TAG = LocaleLanguageTag.fromLocale(LOCALE);
 
     private final static String LOCALE_TEXT = "English (Australia)";
