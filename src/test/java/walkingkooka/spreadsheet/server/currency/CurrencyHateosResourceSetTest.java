@@ -26,8 +26,12 @@ import walkingkooka.currency.CurrencyContext;
 import walkingkooka.currency.FakeCurrencyContext;
 import walkingkooka.net.http.server.hateos.HateosResourceSetTesting2;
 import walkingkooka.tree.json.JsonNode;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 
 import java.util.Currency;
 import java.util.Optional;
@@ -38,6 +42,8 @@ import java.util.stream.Collectors;
 import static org.junit.jupiter.api.Assertions.assertSame;
 
 public final class CurrencyHateosResourceSetTest implements HateosResourceSetTesting2<CurrencyHateosResourceSet, CurrencyHateosResource, CurrencyCode, JsonNodeMarshallUnmarshallContext>,
+    JsonNodeMarshallerTesting2<JsonNodeMarshaller<CurrencyHateosResourceSet, JsonNodeMarshallContext>, CurrencyHateosResourceSet, JsonNodeMarshallContext>,
+    JsonNodeUnmarshallerTesting2<CurrencyHateosResourceSet>,
     ImmutableSortedSetTesting<CurrencyHateosResourceSet, CurrencyHateosResource> {
 
     private final static CurrencyHateosResource AUD = CurrencyHateosResource.fromCurrency(
@@ -281,6 +287,12 @@ public final class CurrencyHateosResourceSetTest implements HateosResourceSetTes
     }
 
     @Override
+    public JsonNodeMarshaller<CurrencyHateosResourceSet, JsonNodeMarshallContext> createJsonMarshaller() {
+        return (final CurrencyHateosResourceSet set,
+                final JsonNodeMarshallContext context) -> context.marshall(set);
+    }
+
+    @Override
     public CurrencyHateosResourceSet unmarshall(final JsonNode jsonNode,
                                                 final JsonNodeUnmarshallContext context) {
         return CurrencyHateosResourceSet.unmarshall(
@@ -292,6 +304,11 @@ public final class CurrencyHateosResourceSetTest implements HateosResourceSetTes
     @Override
     public CurrencyHateosResourceSet createJsonNodeMarshallingValue() {
         return this.createSet();
+    }
+
+    @Override
+    public Class<CurrencyHateosResourceSet> jsonNodeMarshallingValueType() {
+        return this.type();
     }
 
     @Override

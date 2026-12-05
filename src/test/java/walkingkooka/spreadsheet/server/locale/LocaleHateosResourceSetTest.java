@@ -26,8 +26,12 @@ import walkingkooka.locale.LocaleContext;
 import walkingkooka.locale.LocaleLanguageTag;
 import walkingkooka.net.http.server.hateos.HateosResourceSetTesting2;
 import walkingkooka.tree.json.JsonNode;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 
 import java.util.Locale;
 import java.util.Optional;
@@ -38,6 +42,8 @@ import java.util.stream.Collectors;
 import static org.junit.jupiter.api.Assertions.assertSame;
 
 public final class LocaleHateosResourceSetTest implements HateosResourceSetTesting2<LocaleHateosResourceSet, LocaleHateosResource, LocaleLanguageTag, JsonNodeMarshallUnmarshallContext>,
+    JsonNodeMarshallerTesting2<JsonNodeMarshaller<LocaleHateosResourceSet, JsonNodeMarshallContext>, LocaleHateosResourceSet, JsonNodeMarshallContext>,
+    JsonNodeUnmarshallerTesting2<LocaleHateosResourceSet>,
     ImmutableSortedSetTesting<LocaleHateosResourceSet, LocaleHateosResource> {
 
     private final static LocaleHateosResource EN_AU = LocaleHateosResource.fromLocale(
@@ -293,6 +299,12 @@ public final class LocaleHateosResourceSetTest implements HateosResourceSetTesti
     }
 
     @Override
+    public JsonNodeMarshaller<LocaleHateosResourceSet, JsonNodeMarshallContext> createJsonMarshaller() {
+        return (final LocaleHateosResourceSet set,
+                final JsonNodeMarshallContext context) -> context.marshall(set);
+    }
+
+    @Override
     public LocaleHateosResourceSet unmarshall(final JsonNode jsonNode,
                                               final JsonNodeUnmarshallContext context) {
         return LocaleHateosResourceSet.unmarshall(
@@ -304,6 +316,11 @@ public final class LocaleHateosResourceSetTest implements HateosResourceSetTesti
     @Override
     public LocaleHateosResourceSet createJsonNodeMarshallingValue() {
         return this.createSet();
+    }
+
+    @Override
+    public Class<LocaleHateosResourceSet> jsonNodeMarshallingValueType() {
+        return this.type();
     }
 
     @Override

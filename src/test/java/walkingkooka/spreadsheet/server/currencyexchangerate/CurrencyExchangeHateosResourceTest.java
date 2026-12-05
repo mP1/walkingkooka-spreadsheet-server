@@ -23,15 +23,20 @@ import walkingkooka.currency.CurrencyExchange;
 import walkingkooka.net.http.server.hateos.HateosResourceTesting2;
 import walkingkooka.reflect.ClassTesting2;
 import walkingkooka.tree.json.JsonNode;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public final class CurrencyExchangeHateosResourceTest implements HateosResourceTesting2<CurrencyExchangeHateosResource, CurrencyExchange, JsonNodeMarshallUnmarshallContext>,
+    JsonNodeMarshallerTesting2<JsonNodeMarshaller<CurrencyExchangeHateosResource, JsonNodeMarshallContext>, CurrencyExchangeHateosResource, JsonNodeMarshallContext>,
+    JsonNodeUnmarshallerTesting2<CurrencyExchangeHateosResource>,
     ComparableTesting2<CurrencyExchangeHateosResource>,
     ClassTesting2<CurrencyExchangeHateosResource> {
-
     
     private final static CurrencyExchange CURRENCY_EXCHANGE = CurrencyExchange.parse("AUD-NZD");
 
@@ -92,6 +97,12 @@ public final class CurrencyExchangeHateosResourceTest implements HateosResourceT
     }
 
     @Override
+    public JsonNodeMarshaller<CurrencyExchangeHateosResource, JsonNodeMarshallContext> createJsonMarshaller() {
+        return (final CurrencyExchangeHateosResource currencyExchangeHateosResource,
+                final JsonNodeMarshallContext context) -> context.marshall(currencyExchangeHateosResource);
+    }
+
+    @Override
     public CurrencyExchangeHateosResource unmarshall(final JsonNode node,
                                                      final JsonNodeUnmarshallContext context) {
         return CurrencyExchangeHateosResource.unmarshall(
@@ -103,6 +114,11 @@ public final class CurrencyExchangeHateosResourceTest implements HateosResourceT
     @Override
     public CurrencyExchangeHateosResource createJsonNodeMarshallingValue() {
         return this.createComparable();
+    }
+
+    @Override
+    public Class<CurrencyExchangeHateosResource> jsonNodeMarshallingValueType() {
+        return this.type();
     }
 
     @Override

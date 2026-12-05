@@ -28,12 +28,18 @@ import walkingkooka.spreadsheet.meta.SpreadsheetId;
 import walkingkooka.spreadsheet.meta.SpreadsheetMetadata;
 import walkingkooka.spreadsheet.meta.SpreadsheetMetadataPropertyName;
 import walkingkooka.tree.json.JsonNode;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 
 import java.util.SortedSet;
 
 public final class SpreadsheetMetadataHateosResourceSetTest implements HateosResourceSetTesting2<SpreadsheetMetadataHateosResourceSet, SpreadsheetMetadata, SpreadsheetId, JsonNodeMarshallUnmarshallContext>,
+    JsonNodeMarshallerTesting2<JsonNodeMarshaller<SpreadsheetMetadataHateosResourceSet, JsonNodeMarshallContext>, SpreadsheetMetadataHateosResourceSet, JsonNodeMarshallContext>,
+    JsonNodeUnmarshallerTesting2<SpreadsheetMetadataHateosResourceSet>,
     ImmutableSortedSetTesting<SpreadsheetMetadataHateosResourceSet, SpreadsheetMetadata>,
     HasSpreadsheetMetadataTesting,
     PublicClassTesting<SpreadsheetMetadataHateosResourceSet> {
@@ -107,7 +113,11 @@ public final class SpreadsheetMetadataHateosResourceSetTest implements HateosRes
         );
     }
 
-    // json............................................................................................................
+    @Override
+    public JsonNodeMarshaller<SpreadsheetMetadataHateosResourceSet, JsonNodeMarshallContext> createJsonMarshaller() {
+        return (final SpreadsheetMetadataHateosResourceSet set,
+                final JsonNodeMarshallContext context) -> context.marshall(set);
+    }
 
     @Override
     public SpreadsheetMetadataHateosResourceSet unmarshall(final JsonNode node,
@@ -132,6 +142,12 @@ public final class SpreadsheetMetadataHateosResourceSetTest implements HateosRes
                 )
             )
         );
+    }
+
+
+    @Override
+    public Class<SpreadsheetMetadataHateosResourceSet> jsonNodeMarshallingValueType() {
+        return this.type();
     }
 
     @Override

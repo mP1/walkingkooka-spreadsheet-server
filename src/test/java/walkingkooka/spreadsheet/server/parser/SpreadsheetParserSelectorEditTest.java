@@ -31,9 +31,13 @@ import walkingkooka.spreadsheet.parser.provider.SpreadsheetParserSelectorTokenAl
 import walkingkooka.test.ParseStringTesting;
 import walkingkooka.text.printer.TreePrintableTesting;
 import walkingkooka.tree.json.JsonNode;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 
 import java.util.List;
 import java.util.Optional;
@@ -42,6 +46,8 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public final class SpreadsheetParserSelectorEditTest implements ParseStringTesting<SpreadsheetParserSelectorEdit>,
     TreePrintableTesting,
+    JsonNodeMarshallerTesting2<JsonNodeMarshaller<SpreadsheetParserSelectorEdit, JsonNodeMarshallContext>, SpreadsheetParserSelectorEdit, JsonNodeMarshallContext>,
+    JsonNodeUnmarshallerTesting2<SpreadsheetParserSelectorEdit>,
     JsonNodeMarshallerUnmarshallerTesting<SpreadsheetParserSelectorEdit, JsonNodeMarshallUnmarshallContext>,
     HasSpreadsheetMetadataTesting,
     PublicClassTesting<SpreadsheetParserSelectorEdit> {
@@ -606,6 +612,12 @@ public final class SpreadsheetParserSelectorEditTest implements ParseStringTesti
                 "}",
             this.createJsonNodeMarshallingValue()
         );
+    }
+
+    @Override
+    public JsonNodeMarshaller<SpreadsheetParserSelectorEdit, JsonNodeMarshallContext> createJsonMarshaller() {
+        return (final SpreadsheetParserSelectorEdit edit,
+                final JsonNodeMarshallContext context) -> context.marshall(edit);
     }
 
     @Override

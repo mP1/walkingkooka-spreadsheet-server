@@ -26,8 +26,12 @@ import walkingkooka.net.http.server.hateos.HateosResourceTesting2;
 import walkingkooka.reflect.ClassTesting2;
 import walkingkooka.text.HasTextTesting;
 import walkingkooka.tree.json.JsonNode;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 
 import java.text.DateFormatSymbols;
 import java.util.Locale;
@@ -36,6 +40,8 @@ import java.util.Optional;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public final class DateTimeSymbolsHateosResourceTest implements HateosResourceTesting2<DateTimeSymbolsHateosResource, LocaleLanguageTag, JsonNodeMarshallUnmarshallContext>,
+    JsonNodeMarshallerTesting2<JsonNodeMarshaller<DateTimeSymbolsHateosResource, JsonNodeMarshallContext>, DateTimeSymbolsHateosResource, JsonNodeMarshallContext>,
+    JsonNodeUnmarshallerTesting2<DateTimeSymbolsHateosResource>,
     ComparableTesting2<DateTimeSymbolsHateosResource>,
     HasDateTimeSymbolsTesting,
     HasTextTesting,
@@ -281,6 +287,12 @@ public final class DateTimeSymbolsHateosResourceTest implements HateosResourceTe
     }
 
     @Override
+    public JsonNodeMarshaller<DateTimeSymbolsHateosResource, JsonNodeMarshallContext> createJsonMarshaller() {
+        return (final DateTimeSymbolsHateosResource dateTimeSymbolsHateosResource,
+                final JsonNodeMarshallContext context) -> context.marshall(dateTimeSymbolsHateosResource);
+    }
+
+    @Override
     public DateTimeSymbolsHateosResource unmarshall(final JsonNode node,
                                                     final JsonNodeUnmarshallContext context) {
         return DateTimeSymbolsHateosResource.unmarshall(
@@ -292,6 +304,11 @@ public final class DateTimeSymbolsHateosResourceTest implements HateosResourceTe
     @Override
     public DateTimeSymbolsHateosResource createJsonNodeMarshallingValue() {
         return this.createHateosResource();
+    }
+
+    @Override
+    public Class<DateTimeSymbolsHateosResource> jsonNodeMarshallingValueType() {
+        return this.type();
     }
 
     @Override
