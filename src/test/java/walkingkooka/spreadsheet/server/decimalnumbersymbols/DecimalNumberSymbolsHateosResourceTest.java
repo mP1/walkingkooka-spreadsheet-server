@@ -21,6 +21,7 @@ import org.junit.jupiter.api.Test;
 import walkingkooka.compare.ComparableTesting2;
 import walkingkooka.locale.LocaleLanguageTag;
 import walkingkooka.math.DecimalNumberSymbols;
+import walkingkooka.math.HasDecimalNumberSymbolsTesting;
 import walkingkooka.net.http.server.hateos.HateosResourceTesting2;
 import walkingkooka.reflect.ClassTesting2;
 import walkingkooka.text.HasTextTesting;
@@ -42,19 +43,13 @@ public final class DecimalNumberSymbolsHateosResourceTest implements HateosResou
     JsonNodeMarshallerTesting2<JsonNodeMarshaller<DecimalNumberSymbolsHateosResource, JsonNodeMarshallContext>, DecimalNumberSymbolsHateosResource, JsonNodeMarshallContext>,
     JsonNodeUnmarshallerTesting2<DecimalNumberSymbolsHateosResource>,
     ComparableTesting2<DecimalNumberSymbolsHateosResource>,
+    HasDecimalNumberSymbolsTesting,
     HasTextTesting,
     ClassTesting2<DecimalNumberSymbolsHateosResource> {
-
-    private final static Locale LOCALE = Locale.forLanguageTag("EN-AU");
 
     private final static LocaleLanguageTag LOCALE_TAG = LocaleLanguageTag.fromLocale(LOCALE);
 
     private final static String LOCALE_TEXT = "English (Australia)";
-
-    private final static DecimalNumberSymbols DECIMAL_NUMBER_SYMBOLS = DecimalNumberSymbols.fromDecimalFormatSymbols(
-        '+',
-        new DecimalFormatSymbols(LOCALE)
-    );
 
     @Test
     public void testWithNullLocaleLanguageTagFails() {
