@@ -22,7 +22,7 @@ import walkingkooka.compare.ComparableTesting2;
 import walkingkooka.currency.CurrencyCode;
 import walkingkooka.currency.HasCurrencyTesting;
 import walkingkooka.net.http.server.hateos.HateosResourceTesting2;
-import walkingkooka.reflect.ClassTesting2;
+import walkingkooka.reflect.PublicClassTesting;
 import walkingkooka.text.HasTextTesting;
 import walkingkooka.text.printer.TreePrintableTesting;
 import walkingkooka.tree.json.JsonNode;
@@ -44,7 +44,7 @@ public final class CurrencyHateosResourceTest implements HateosResourceTesting2<
     HasTextTesting,
     HasCurrencyTesting,
     TreePrintableTesting,
-    ClassTesting2<CurrencyHateosResource> {
+    PublicClassTesting<CurrencyHateosResource> {
 
     private final static String TEXT = "Australian Dollar";
 
