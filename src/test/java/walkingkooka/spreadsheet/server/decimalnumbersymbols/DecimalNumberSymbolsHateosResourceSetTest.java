@@ -22,6 +22,7 @@ import walkingkooka.collect.set.ImmutableSortedSetTesting;
 import walkingkooka.collect.set.SortedSets;
 import walkingkooka.locale.LocaleLanguageTag;
 import walkingkooka.net.http.server.hateos.HateosResourceSetTesting2;
+import walkingkooka.reflect.PublicClassTesting;
 import walkingkooka.text.printer.TreePrintableTesting;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
@@ -42,6 +43,7 @@ public final class DecimalNumberSymbolsHateosResourceSetTest implements HateosRe
     JsonNodeMarshallerTesting2<JsonNodeMarshaller<DecimalNumberSymbolsHateosResourceSet, JsonNodeMarshallContext>, DecimalNumberSymbolsHateosResourceSet, JsonNodeMarshallContext>,
     JsonNodeUnmarshallerTesting2<DecimalNumberSymbolsHateosResourceSet>,
     ImmutableSortedSetTesting<DecimalNumberSymbolsHateosResourceSet, DecimalNumberSymbolsHateosResource>,
+    PublicClassTesting<DecimalNumberSymbolsHateosResourceSet>,
     TreePrintableTesting {
 
     private final static DecimalNumberSymbolsHateosResource EN_AU = DecimalNumberSymbolsHateosResource.fromLocale(LOCALE);
