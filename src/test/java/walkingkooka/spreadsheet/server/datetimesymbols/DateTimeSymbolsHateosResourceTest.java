@@ -23,7 +23,7 @@ import walkingkooka.datetime.DateTimeSymbols;
 import walkingkooka.datetime.HasDateTimeSymbolsTesting;
 import walkingkooka.locale.LocaleLanguageTag;
 import walkingkooka.net.http.server.hateos.HateosResourceTesting2;
-import walkingkooka.reflect.ClassTesting2;
+import walkingkooka.reflect.PublicClassTesting;
 import walkingkooka.text.HasTextTesting;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
@@ -45,7 +45,7 @@ public final class DateTimeSymbolsHateosResourceTest implements HateosResourceTe
     ComparableTesting2<DateTimeSymbolsHateosResource>,
     HasDateTimeSymbolsTesting,
     HasTextTesting,
-    ClassTesting2<DateTimeSymbolsHateosResource> {
+    PublicClassTesting<DateTimeSymbolsHateosResource> {
 
     private final static Locale LOCALE = Locale.forLanguageTag("EN-AU");
 
