@@ -37,8 +37,6 @@ public final class CurrencyExchangeHateosResourceTest implements HateosResourceT
     JsonNodeUnmarshallerTesting2<CurrencyExchangeHateosResource>,
     ComparableTesting2<CurrencyExchangeHateosResource>,
     ClassTesting2<CurrencyExchangeHateosResource> {
-    
-    private final static CurrencyExchange CURRENCY_EXCHANGE = CurrencyExchange.parse("AUD-NZD");
 
     @Test
     public void testWithNullCurrencyExchangeFails() {
