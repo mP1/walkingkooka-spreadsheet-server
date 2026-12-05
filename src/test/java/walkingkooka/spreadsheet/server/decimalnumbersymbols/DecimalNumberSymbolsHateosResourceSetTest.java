@@ -44,13 +44,9 @@ public final class DecimalNumberSymbolsHateosResourceSetTest implements HateosRe
     ImmutableSortedSetTesting<DecimalNumberSymbolsHateosResourceSet, DecimalNumberSymbolsHateosResource>,
     TreePrintableTesting {
 
-    private final static DecimalNumberSymbolsHateosResource EN_AU = DecimalNumberSymbolsHateosResource.fromLocale(
-        Locale.forLanguageTag("EN-AU")
-    );
+    private final static DecimalNumberSymbolsHateosResource EN_AU = DecimalNumberSymbolsHateosResource.fromLocale(LOCALE);
 
-    private final static DecimalNumberSymbolsHateosResource EN_NZ = DecimalNumberSymbolsHateosResource.fromLocale(
-        Locale.forLanguageTag("EN-NZ")
-    );
+    private final static DecimalNumberSymbolsHateosResource EN_NZ = DecimalNumberSymbolsHateosResource.fromLocale(DIFFERENT_LOCALE);
 
     @Test
     public void testDeleteBecomesEmpty() {
