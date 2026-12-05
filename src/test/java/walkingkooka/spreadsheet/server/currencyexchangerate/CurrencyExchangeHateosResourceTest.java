@@ -21,7 +21,7 @@ import org.junit.jupiter.api.Test;
 import walkingkooka.compare.ComparableTesting2;
 import walkingkooka.currency.CurrencyExchange;
 import walkingkooka.net.http.server.hateos.HateosResourceTesting2;
-import walkingkooka.reflect.ClassTesting2;
+import walkingkooka.reflect.PublicClassTesting;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
@@ -36,7 +36,7 @@ public final class CurrencyExchangeHateosResourceTest implements HateosResourceT
     JsonNodeMarshallerTesting2<JsonNodeMarshaller<CurrencyExchangeHateosResource, JsonNodeMarshallContext>, CurrencyExchangeHateosResource, JsonNodeMarshallContext>,
     JsonNodeUnmarshallerTesting2<CurrencyExchangeHateosResource>,
     ComparableTesting2<CurrencyExchangeHateosResource>,
-    ClassTesting2<CurrencyExchangeHateosResource> {
+    PublicClassTesting<CurrencyExchangeHateosResource> {
 
     @Test
     public void testWithNullCurrencyExchangeFails() {
