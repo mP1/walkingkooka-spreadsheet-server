@@ -44,8 +44,6 @@ public final class LocaleHateosResourceTest implements HateosResourceTesting2<Lo
     HasLocaleTesting,
     ClassTesting2<LocaleHateosResource> {
 
-    private final static Locale LOCALE = Locale.forLanguageTag("EN-AU");
-
     private final static LocaleLanguageTag LOCALE_TAG = LocaleLanguageTag.fromLocale(LOCALE);
 
     private final static String TEXT = "Australian English";
