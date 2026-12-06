@@ -28,8 +28,7 @@ import walkingkooka.text.HasTextTesting;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
-import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
-import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallableTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 
@@ -40,7 +39,7 @@ import java.util.Optional;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public final class DecimalNumberSymbolsHateosResourceTest implements HateosResourceTesting2<DecimalNumberSymbolsHateosResource, LocaleLanguageTag, JsonNodeMarshallUnmarshallContext>,
-    JsonNodeMarshallerTesting2<JsonNodeMarshaller<DecimalNumberSymbolsHateosResource, JsonNodeMarshallContext>, DecimalNumberSymbolsHateosResource, JsonNodeMarshallContext>,
+    JsonNodeMarshallableTesting2<DecimalNumberSymbolsHateosResource, JsonNodeMarshallContext>,
     JsonNodeUnmarshallerTesting2<DecimalNumberSymbolsHateosResource>,
     ComparableTesting2<DecimalNumberSymbolsHateosResource>,
     HasDecimalNumberSymbolsTesting,
@@ -237,9 +236,8 @@ public final class DecimalNumberSymbolsHateosResourceTest implements HateosResou
     }
 
     @Override
-    public JsonNodeMarshaller<DecimalNumberSymbolsHateosResource, JsonNodeMarshallContext> createJsonMarshaller() {
-        return (final DecimalNumberSymbolsHateosResource decimalNumberSymbolsHateosResource,
-                final JsonNodeMarshallContext context) -> context.marshall(decimalNumberSymbolsHateosResource);
+    public DecimalNumberSymbolsHateosResource createJsonMarshallable() {
+        return this.createJsonNodeMarshallingValue();
     }
 
     @Override
