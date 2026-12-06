@@ -31,6 +31,7 @@ import walkingkooka.text.printer.TreePrintable;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallable;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
 import java.util.AbstractSet;
@@ -49,6 +50,7 @@ import java.util.TreeSet;
 public final class CurrencyHateosResourceSet extends AbstractSet<CurrencyHateosResource>
     implements HateosResourceSet<CurrencyHateosResource, CurrencyCode>,
     ImmutableSortedSetDefaults<CurrencyHateosResourceSet, CurrencyHateosResource>,
+    JsonNodeMarshallable<JsonNodeMarshallContext>,
     TreePrintable {
 
     /**
@@ -207,7 +209,10 @@ public final class CurrencyHateosResourceSet extends AbstractSet<CurrencyHateosR
 
     // Json.............................................................................................................
 
-    private JsonNode marshall(final JsonNodeMarshallContext context) {
+    @Override
+    public JsonNode marshall(final JsonNodeMarshallContext context) {
+        Objects.requireNonNull(context, "context");
+
         return context.marshallCollection(this);
     }
 
