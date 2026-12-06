@@ -37,6 +37,7 @@ import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.JsonPropertyName;
 import walkingkooka.tree.json.marshall.JsonNodeContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallable;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 import walkingkooka.tree.text.TextNode;
 
@@ -47,7 +48,8 @@ import java.util.Optional;
 /**
  * A collection of components that are useful for a UI that accepts entry of a {@link SpreadsheetFormatterSelector}.
  */
-public final class SpreadsheetFormatterSelectorEdit implements TreePrintable {
+public final class SpreadsheetFormatterSelectorEdit implements JsonNodeMarshallable<JsonNodeMarshallContext>,
+    TreePrintable {
 
     public static SpreadsheetFormatterSelectorEdit parse(final String selector,
                                                          final SpreadsheetFormatterSelectorEditContext context) {
@@ -470,7 +472,10 @@ public final class SpreadsheetFormatterSelectorEdit implements TreePrintable {
      * }
      * </pre>
      */
-    private JsonNode marshall(final JsonNodeMarshallContext context) {
+    @Override
+    public JsonNode marshall(final JsonNodeMarshallContext context) {
+        Objects.requireNonNull(context, "context");
+
         final List<JsonNode> children = Lists.array();
 
         final Optional<SpreadsheetFormatterSelector> selector = this.selector;
