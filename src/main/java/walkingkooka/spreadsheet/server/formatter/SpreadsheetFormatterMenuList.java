@@ -24,6 +24,7 @@ import walkingkooka.spreadsheet.format.provider.SpreadsheetFormatterSelector;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallable;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
 import java.util.AbstractList;
@@ -35,7 +36,8 @@ import java.util.Objects;
  * A collection of {@link SpreadsheetFormatterMenu} for a {@link SpreadsheetFormatterSelector}.
  */
 public final class SpreadsheetFormatterMenuList extends AbstractList<SpreadsheetFormatterMenu>
-    implements ImmutableListDefaults<SpreadsheetFormatterMenuList, SpreadsheetFormatterMenu> {
+    implements ImmutableListDefaults<SpreadsheetFormatterMenuList, SpreadsheetFormatterMenu>,
+    JsonNodeMarshallable<JsonNodeMarshallContext> {
 
     public final static SpreadsheetFormatterMenuList EMPTY = new SpreadsheetFormatterMenuList(
         Lists.empty()
@@ -135,7 +137,10 @@ public final class SpreadsheetFormatterMenuList extends AbstractList<Spreadsheet
      * ]
      * </pre>
      */
-    private JsonNode marshall(final JsonNodeMarshallContext context) {
+    @Override
+    public JsonNode marshall(final JsonNodeMarshallContext context) {
+        Objects.requireNonNull(context, "context");
+
         return context.marshallCollection(this);
     }
 
