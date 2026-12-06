@@ -26,8 +26,7 @@ import walkingkooka.text.HasTextTesting;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
-import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
-import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallableTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 import walkingkooka.util.HasLocaleTesting;
@@ -37,7 +36,7 @@ import java.util.Locale;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public final class LocaleHateosResourceTest implements HateosResourceTesting2<LocaleHateosResource, LocaleLanguageTag, JsonNodeMarshallUnmarshallContext>,
-    JsonNodeMarshallerTesting2<JsonNodeMarshaller<LocaleHateosResource, JsonNodeMarshallContext>, LocaleHateosResource, JsonNodeMarshallContext>,
+    JsonNodeMarshallableTesting2<LocaleHateosResource, JsonNodeMarshallContext>,
     JsonNodeUnmarshallerTesting2<LocaleHateosResource>,
     ComparableTesting2<LocaleHateosResource>,
     HasTextTesting,
@@ -166,9 +165,8 @@ public final class LocaleHateosResourceTest implements HateosResourceTesting2<Lo
     }
 
     @Override
-    public JsonNodeMarshaller<LocaleHateosResource, JsonNodeMarshallContext> createJsonMarshaller() {
-        return (final LocaleHateosResource localeHateosResource,
-                final JsonNodeMarshallContext context) -> context.marshall(localeHateosResource);
+    public LocaleHateosResource createJsonMarshallable() {
+        return this.createJsonNodeMarshallingValue();
     }
 
     @Override
