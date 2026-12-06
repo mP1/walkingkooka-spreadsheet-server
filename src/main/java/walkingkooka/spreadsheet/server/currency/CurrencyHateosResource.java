@@ -30,6 +30,7 @@ import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.JsonPropertyName;
 import walkingkooka.tree.json.marshall.JsonNodeContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallable;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
 import java.util.Currency;
@@ -43,6 +44,7 @@ public final class CurrencyHateosResource implements HateosResource<CurrencyCode
     HasValue<CurrencyCode>,
     HasText,
     Comparable<CurrencyHateosResource>,
+    JsonNodeMarshallable<JsonNodeMarshallContext>,
     TreePrintable {
 
     public final static HateosResourceName HATEOS_RESOURCE_NAME = HateosResourceName.with("currency");
@@ -193,7 +195,10 @@ public final class CurrencyHateosResource implements HateosResource<CurrencyCode
         );
     }
 
-    private JsonNode marshall(final JsonNodeMarshallContext context) {
+    @Override
+    public JsonNode marshall(final JsonNodeMarshallContext context) {
+        Objects.requireNonNull(context, "context");
+
         return JsonNode.object()
             .set(CURRENCY_CODE_PROPERTY, context.marshall(this.currencyCode))
             .set(TEXT_PROPERTY, context.marshall(this.text));
