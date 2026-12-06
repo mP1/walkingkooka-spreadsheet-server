@@ -29,6 +29,7 @@ import walkingkooka.text.printer.IndentingPrinter;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallable;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
 import java.util.List;
@@ -38,7 +39,8 @@ import java.util.Objects;
  * Represents a single menu item for a {@link SpreadsheetFormatterSelector}. A {@link SpreadsheetFormatterName#DATE},
  * might include three items one for SHORT, MEDIUM and LONG patterns.
  */
-public final class SpreadsheetFormatterMenu implements PluginSelectorMenuLike<SpreadsheetFormatterSelector, SpreadsheetFormatterName> {
+public final class SpreadsheetFormatterMenu implements PluginSelectorMenuLike<SpreadsheetFormatterSelector, SpreadsheetFormatterName>,
+    JsonNodeMarshallable<JsonNodeMarshallContext> {
 
     /**
      * Prepares a flat list of {@link SpreadsheetFormatterMenu} for all {@link SpreadsheetFormatterSelector}.
@@ -152,7 +154,10 @@ public final class SpreadsheetFormatterMenu implements PluginSelectorMenuLike<Sp
         );
     }
 
-    private JsonNode marshall(final JsonNodeMarshallContext context) {
+    @Override
+    public JsonNode marshall(final JsonNodeMarshallContext context) {
+        Objects.requireNonNull(context, "context");
+
         return this.menu.marshall(context);
     }
 
