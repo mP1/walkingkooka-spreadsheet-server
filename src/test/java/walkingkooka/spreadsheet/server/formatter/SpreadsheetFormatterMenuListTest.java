@@ -26,8 +26,7 @@ import walkingkooka.spreadsheet.format.provider.SpreadsheetFormatterSelector;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
-import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
-import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallableTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
@@ -37,7 +36,7 @@ import java.util.List;
 public class SpreadsheetFormatterMenuListTest implements ListTesting2<SpreadsheetFormatterMenuList, SpreadsheetFormatterMenu>,
     PublicClassTesting<SpreadsheetFormatterMenuList>,
     ImmutableListTesting<SpreadsheetFormatterMenuList, SpreadsheetFormatterMenu>,
-    JsonNodeMarshallerTesting2<JsonNodeMarshaller<SpreadsheetFormatterMenuList, JsonNodeMarshallContext>, SpreadsheetFormatterMenuList, JsonNodeMarshallContext>,
+    JsonNodeMarshallableTesting2<SpreadsheetFormatterMenuList, JsonNodeMarshallContext>,
     JsonNodeUnmarshallerTesting2<SpreadsheetFormatterMenuList>,
     JsonNodeMarshallerUnmarshallerTesting<SpreadsheetFormatterMenuList, JsonNodeMarshallUnmarshallContext> {
 
@@ -217,9 +216,8 @@ public class SpreadsheetFormatterMenuListTest implements ListTesting2<Spreadshee
     }
 
     @Override
-    public JsonNodeMarshaller<SpreadsheetFormatterMenuList, JsonNodeMarshallContext> createJsonMarshaller() {
-        return (final SpreadsheetFormatterMenuList spreadsheetFormatterMenuList,
-                final JsonNodeMarshallContext context) -> context.marshall(spreadsheetFormatterMenuList);
+    public SpreadsheetFormatterMenuList createJsonMarshallable() {
+        return this.createJsonNodeMarshallingValue();
     }
 
     @Override
