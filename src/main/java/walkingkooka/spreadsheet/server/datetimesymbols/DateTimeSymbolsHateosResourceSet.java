@@ -27,6 +27,7 @@ import walkingkooka.text.printer.TreePrintable;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallable;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
 import java.util.AbstractSet;
@@ -44,6 +45,7 @@ import java.util.TreeSet;
 public final class DateTimeSymbolsHateosResourceSet extends AbstractSet<DateTimeSymbolsHateosResource>
     implements HateosResourceSet<DateTimeSymbolsHateosResource, LocaleLanguageTag>,
     ImmutableSortedSetDefaults<DateTimeSymbolsHateosResourceSet, DateTimeSymbolsHateosResource>,
+    JsonNodeMarshallable<JsonNodeMarshallContext>,
     TreePrintable {
 
     /**
@@ -164,7 +166,10 @@ public final class DateTimeSymbolsHateosResourceSet extends AbstractSet<DateTime
 
     // Json.............................................................................................................
 
-    private JsonNode marshall(final JsonNodeMarshallContext context) {
+    @Override
+    public JsonNode marshall(final JsonNodeMarshallContext context) {
+        Objects.requireNonNull(context, "context");
+
         return context.marshallCollection(this);
     }
 

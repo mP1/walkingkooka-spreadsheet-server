@@ -25,8 +25,7 @@ import walkingkooka.net.http.server.hateos.HateosResourceSetTesting2;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
-import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
-import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallableTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 
@@ -38,7 +37,7 @@ import java.util.stream.Collectors;
 import static org.junit.jupiter.api.Assertions.assertSame;
 
 public final class DateTimeSymbolsHateosResourceSetTest implements HateosResourceSetTesting2<DateTimeSymbolsHateosResourceSet, DateTimeSymbolsHateosResource, LocaleLanguageTag, JsonNodeMarshallUnmarshallContext>,
-    JsonNodeMarshallerTesting2<JsonNodeMarshaller<DateTimeSymbolsHateosResourceSet, JsonNodeMarshallContext>, DateTimeSymbolsHateosResourceSet, JsonNodeMarshallContext>,
+    JsonNodeMarshallableTesting2<DateTimeSymbolsHateosResourceSet, JsonNodeMarshallContext>,
     JsonNodeUnmarshallerTesting2<DateTimeSymbolsHateosResourceSet>,
     ImmutableSortedSetTesting<DateTimeSymbolsHateosResourceSet, DateTimeSymbolsHateosResource> {
 
@@ -472,9 +471,8 @@ public final class DateTimeSymbolsHateosResourceSetTest implements HateosResourc
     }
 
     @Override
-    public JsonNodeMarshaller<DateTimeSymbolsHateosResourceSet, JsonNodeMarshallContext> createJsonMarshaller() {
-        return (final DateTimeSymbolsHateosResourceSet set,
-                final JsonNodeMarshallContext context) -> context.marshall(set);
+    public DateTimeSymbolsHateosResourceSet createJsonMarshaller() {
+        return this.createJsonNodeMarshallingValue();
     }
 
     @Override
