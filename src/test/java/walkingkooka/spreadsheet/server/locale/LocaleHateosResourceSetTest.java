@@ -28,8 +28,7 @@ import walkingkooka.net.http.server.hateos.HateosResourceSetTesting2;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
-import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
-import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallableTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 
@@ -42,7 +41,7 @@ import java.util.stream.Collectors;
 import static org.junit.jupiter.api.Assertions.assertSame;
 
 public final class LocaleHateosResourceSetTest implements HateosResourceSetTesting2<LocaleHateosResourceSet, LocaleHateosResource, LocaleLanguageTag, JsonNodeMarshallUnmarshallContext>,
-    JsonNodeMarshallerTesting2<JsonNodeMarshaller<LocaleHateosResourceSet, JsonNodeMarshallContext>, LocaleHateosResourceSet, JsonNodeMarshallContext>,
+    JsonNodeMarshallableTesting2<LocaleHateosResourceSet, JsonNodeMarshallContext>,
     JsonNodeUnmarshallerTesting2<LocaleHateosResourceSet>,
     ImmutableSortedSetTesting<LocaleHateosResourceSet, LocaleHateosResource> {
 
@@ -299,9 +298,8 @@ public final class LocaleHateosResourceSetTest implements HateosResourceSetTesti
     }
 
     @Override
-    public JsonNodeMarshaller<LocaleHateosResourceSet, JsonNodeMarshallContext> createJsonMarshaller() {
-        return (final LocaleHateosResourceSet set,
-                final JsonNodeMarshallContext context) -> context.marshall(set);
+    public LocaleHateosResourceSet createJsonMarshallable() {
+        return this.createJsonNodeMarshallingValue();
     }
 
     @Override
