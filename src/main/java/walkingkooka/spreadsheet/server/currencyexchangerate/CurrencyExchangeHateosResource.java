@@ -26,6 +26,7 @@ import walkingkooka.text.printer.TreePrintable;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallable;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
 import java.util.Objects;
@@ -37,6 +38,7 @@ import java.util.Optional;
 public final class CurrencyExchangeHateosResource implements HateosResource<CurrencyExchange>,
     HasValue<CurrencyExchange>,
     Comparable<CurrencyExchangeHateosResource>,
+    JsonNodeMarshallable<JsonNodeMarshallContext>,
     TreePrintable {
 
     public final static HateosResourceName HATEOS_RESOURCE_NAME = HateosResourceName.with("currencyExchange");
@@ -123,7 +125,10 @@ public final class CurrencyExchangeHateosResource implements HateosResource<Curr
         );
     }
 
-    private JsonNode marshall(final JsonNodeMarshallContext context) {
+    @Override
+    public JsonNode marshall(final JsonNodeMarshallContext context) {
+        Objects.requireNonNull(context, "context");
+
         return context.marshall(this.currencyExchange);
     }
 
