@@ -30,12 +30,12 @@ import walkingkooka.spreadsheet.parser.provider.SpreadsheetParserSelectorToken;
 import walkingkooka.spreadsheet.parser.provider.SpreadsheetParserSelectorTokenAlternative;
 import walkingkooka.test.ParseStringTesting;
 import walkingkooka.text.printer.TreePrintableTesting;
-import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallableTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 
 import java.util.List;
@@ -46,7 +46,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 public final class SpreadsheetParserSelectorEditTest implements ParseStringTesting<SpreadsheetParserSelectorEdit>,
     TreePrintableTesting,
     JsonNodeMarshallableTesting2<SpreadsheetParserSelectorEdit, JsonNodeMarshallContext>,
-    JsonNodeUnmarshallerTesting2<SpreadsheetParserSelectorEdit>,
+    JsonNodeUnmarshallerTesting2<JsonNodeUnmarshaller<SpreadsheetParserSelectorEdit, JsonNodeUnmarshallContext>, SpreadsheetParserSelectorEdit, JsonNodeUnmarshallContext>,
     JsonNodeMarshallerUnmarshallerTesting<SpreadsheetParserSelectorEdit, JsonNodeMarshallUnmarshallContext>,
     HasSpreadsheetMetadataTesting,
     PublicClassTesting<SpreadsheetParserSelectorEdit> {
@@ -619,12 +619,8 @@ public final class SpreadsheetParserSelectorEditTest implements ParseStringTesti
     }
 
     @Override
-    public SpreadsheetParserSelectorEdit unmarshall(final JsonNode json,
-                                                    final JsonNodeUnmarshallContext context) {
-        return SpreadsheetParserSelectorEdit.unmarshall(
-            json,
-            context
-        );
+    public JsonNodeUnmarshaller<SpreadsheetParserSelectorEdit, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return SpreadsheetParserSelectorEdit::unmarshall;
     }
 
     @Override

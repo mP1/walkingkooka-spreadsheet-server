@@ -173,15 +173,16 @@ public final class DecimalNumberSymbolsHateosResource implements HateosResource<
     /**
      * Factory that creates a {@link DecimalNumberSymbolsHateosResource} parse a {@link JsonNode}.
      */
-    static DecimalNumberSymbolsHateosResource unmarshall(final JsonNode node,
+    static DecimalNumberSymbolsHateosResource unmarshall(final JsonNode jsonNode,
                                                          final JsonNodeUnmarshallContext context) {
-        Objects.requireNonNull(node, "node");
+        Objects.requireNonNull(jsonNode, "jsonNode");
+        Objects.requireNonNull(context, "context");
 
         LocaleLanguageTag localeLanguageTag = null;
         String localeText = null;
         DecimalNumberSymbols decimalNumberSymbols = null;
 
-        for (final JsonNode child : node.objectOrFail().children()) {
+        for (final JsonNode child : jsonNode.objectOrFail().children()) {
             final JsonPropertyName name = child.name();
             switch (name.value()) {
                 case LOCALE_PROPERTY_STRING:
@@ -203,16 +204,16 @@ public final class DecimalNumberSymbolsHateosResource implements HateosResource<
                     );
                     break;
                 default:
-                    JsonNodeUnmarshallContext.unknownPropertyPresent(name, node);
+                    JsonNodeUnmarshallContext.unknownPropertyPresent(name, jsonNode);
                     break;
             }
         }
 
         if (null == localeLanguageTag) {
-            JsonNodeUnmarshallContext.missingProperty(LOCALE_PROPERTY, node);
+            JsonNodeUnmarshallContext.missingProperty(LOCALE_PROPERTY, jsonNode);
         }
         if (null == decimalNumberSymbols) {
-            JsonNodeUnmarshallContext.missingProperty(DECIMAL_NUMBER_SYMBOLS_PROPERTY, node);
+            JsonNodeUnmarshallContext.missingProperty(DECIMAL_NUMBER_SYMBOLS_PROPERTY, jsonNode);
         }
 
         return with(

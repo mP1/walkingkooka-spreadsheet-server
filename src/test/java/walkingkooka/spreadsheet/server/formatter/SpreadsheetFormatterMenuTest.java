@@ -31,7 +31,6 @@ import walkingkooka.spreadsheet.format.provider.SpreadsheetFormatterProviderDele
 import walkingkooka.spreadsheet.format.provider.SpreadsheetFormatterProviderSamplesContext;
 import walkingkooka.spreadsheet.format.provider.SpreadsheetFormatterSelector;
 import walkingkooka.spreadsheet.meta.HasSpreadsheetMetadataTesting;
-import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContextObjectPostProcessor;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
@@ -39,6 +38,7 @@ import walkingkooka.tree.json.marshall.JsonNodeMarshallableTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContextPreProcessor;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 
 import java.time.LocalDateTime;
@@ -48,7 +48,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public final class SpreadsheetFormatterMenuTest implements PluginSelectorMenuLikeTesting<SpreadsheetFormatterMenu, SpreadsheetFormatterSelector, SpreadsheetFormatterName>,
     JsonNodeMarshallableTesting2<SpreadsheetFormatterMenu, JsonNodeMarshallContext>,
-    JsonNodeUnmarshallerTesting2<SpreadsheetFormatterMenu>,
+    JsonNodeUnmarshallerTesting2<JsonNodeUnmarshaller<SpreadsheetFormatterMenu, JsonNodeUnmarshallContext>, SpreadsheetFormatterMenu, JsonNodeUnmarshallContext>,
     JsonNodeMarshallerUnmarshallerTesting<SpreadsheetFormatterMenu, JsonNodeMarshallUnmarshallContext>,
     HasSpreadsheetMetadataTesting,
     PublicClassTesting<SpreadsheetFormatterMenu> {
@@ -281,12 +281,8 @@ public final class SpreadsheetFormatterMenuTest implements PluginSelectorMenuLik
     }
 
     @Override
-    public SpreadsheetFormatterMenu unmarshall(final JsonNode json,
-                                               final JsonNodeUnmarshallContext context) {
-        return SpreadsheetFormatterMenu.unmarshall(
-            json,
-            context
-        );
+    public JsonNodeUnmarshaller<SpreadsheetFormatterMenu, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return SpreadsheetFormatterMenu::unmarshall;
     }
 
     @Override

@@ -154,14 +154,15 @@ public final class LocaleHateosResource implements HateosResource<LocaleLanguage
     /**
      * Factory that creates a {@link LocaleHateosResource} parse a {@link JsonNode}.
      */
-    static LocaleHateosResource unmarshall(final JsonNode node,
+    static LocaleHateosResource unmarshall(final JsonNode jsonNode,
                                            final JsonNodeUnmarshallContext context) {
-        Objects.requireNonNull(node, "node");
+        Objects.requireNonNull(jsonNode, "jsonNode");
+        Objects.requireNonNull(context, "context");
 
         LocaleLanguageTag localeLanguageTag = null;
         String text = null;
 
-        for (JsonNode child : node.objectOrFail().children()) {
+        for (JsonNode child : jsonNode.objectOrFail().children()) {
             final JsonPropertyName name = child.name();
             switch (name.value()) {
                 case LOCALE_PROPERTY_STRING:
@@ -177,16 +178,16 @@ public final class LocaleHateosResource implements HateosResource<LocaleLanguage
                     );
                     break;
                 default:
-                    JsonNodeUnmarshallContext.unknownPropertyPresent(name, node);
+                    JsonNodeUnmarshallContext.unknownPropertyPresent(name, jsonNode);
                     break;
             }
         }
 
         if (null == localeLanguageTag) {
-            JsonNodeUnmarshallContext.missingProperty(LOCALE_PROPERTY, node);
+            JsonNodeUnmarshallContext.missingProperty(LOCALE_PROPERTY, jsonNode);
         }
         if (null == text) {
-            JsonNodeUnmarshallContext.missingProperty(TEXT_PROPERTY, node);
+            JsonNodeUnmarshallContext.missingProperty(TEXT_PROPERTY, jsonNode);
         }
 
         return new LocaleHateosResource(

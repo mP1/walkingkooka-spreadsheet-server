@@ -274,15 +274,18 @@ public final class SpreadsheetFormatterSelectorEdit implements JsonNodeMarshalla
     /**
      * Factory that creates a {@link SpreadsheetFormatterSelectorEdit} parse a {@link JsonNode}.
      */
-    static SpreadsheetFormatterSelectorEdit unmarshall(final JsonNode node,
+    static SpreadsheetFormatterSelectorEdit unmarshall(final JsonNode jsonNode,
                                                        final JsonNodeUnmarshallContext context) {
+        Objects.requireNonNull(jsonNode, "jsonNode");
+        Objects.requireNonNull(context, "context");
+
         Optional<SpreadsheetFormatterSelector> selector = Optional.empty();
         String message = "";
         List<SpreadsheetFormatterSelectorToken> tokens = Lists.empty();
         Optional<SpreadsheetFormatterSelectorToken> next = Optional.empty();
         List<SpreadsheetFormatterSample> samples = Lists.empty();
 
-        for (JsonNode child : node.objectOrFail().children()) {
+        for (JsonNode child : jsonNode.objectOrFail().children()) {
             final JsonPropertyName name = child.name();
             switch (name.value()) {
                 case SELECTOR_PROPERTY_STRING:
@@ -316,7 +319,7 @@ public final class SpreadsheetFormatterSelectorEdit implements JsonNodeMarshalla
                     );
                     break;
                 default:
-                    JsonNodeUnmarshallContext.unknownPropertyPresent(name, node);
+                    JsonNodeUnmarshallContext.unknownPropertyPresent(name, jsonNode);
                     break;
             }
         }

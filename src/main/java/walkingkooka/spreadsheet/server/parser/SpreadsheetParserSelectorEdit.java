@@ -283,15 +283,18 @@ public final class SpreadsheetParserSelectorEdit implements JsonNodeMarshallable
     /**
      * Factory that creates a {@link SpreadsheetParserSelectorEdit} parse a {@link JsonNode}.
      */
-    static SpreadsheetParserSelectorEdit unmarshall(final JsonNode node,
+    static SpreadsheetParserSelectorEdit unmarshall(final JsonNode jsonNode,
                                                     final JsonNodeUnmarshallContext context) {
+        Objects.requireNonNull(jsonNode, "jsonNode");
+        Objects.requireNonNull(context, "context");
+
         SpreadsheetParserSelector selector = null;
         String message = null;
         List<SpreadsheetParserSelectorToken> tokens = null;
         SpreadsheetParserSelectorToken next = null;
         List<SpreadsheetFormatterSample> samples = null;
 
-        for (JsonNode child : node.objectOrFail().children()) {
+        for (JsonNode child : jsonNode.objectOrFail().children()) {
             final JsonPropertyName name = child.name();
             switch (name.value()) {
                 case SELECTOR_PROPERTY_STRING:
@@ -325,7 +328,7 @@ public final class SpreadsheetParserSelectorEdit implements JsonNodeMarshallable
                     );
                     break;
                 default:
-                    JsonNodeUnmarshallContext.unknownPropertyPresent(name, node);
+                    JsonNodeUnmarshallContext.unknownPropertyPresent(name, jsonNode);
                     break;
             }
         }

@@ -22,18 +22,18 @@ import walkingkooka.compare.ComparableTesting2;
 import walkingkooka.currency.CurrencyExchange;
 import walkingkooka.net.http.server.hateos.HateosResourceTesting2;
 import walkingkooka.reflect.PublicClassTesting;
-import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallableTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public final class CurrencyExchangeHateosResourceTest implements HateosResourceTesting2<CurrencyExchangeHateosResource, CurrencyExchange, JsonNodeMarshallUnmarshallContext>,
     JsonNodeMarshallableTesting2<CurrencyExchangeHateosResource, JsonNodeMarshallContext>,
-    JsonNodeUnmarshallerTesting2<CurrencyExchangeHateosResource>,
+    JsonNodeUnmarshallerTesting2<JsonNodeUnmarshaller<CurrencyExchangeHateosResource, JsonNodeUnmarshallContext>, CurrencyExchangeHateosResource, JsonNodeUnmarshallContext>,
     ComparableTesting2<CurrencyExchangeHateosResource>,
     PublicClassTesting<CurrencyExchangeHateosResource> {
 
@@ -99,12 +99,8 @@ public final class CurrencyExchangeHateosResourceTest implements HateosResourceT
     }
 
     @Override
-    public CurrencyExchangeHateosResource unmarshall(final JsonNode node,
-                                                     final JsonNodeUnmarshallContext context) {
-        return CurrencyExchangeHateosResource.unmarshall(
-            node,
-            context
-        );
+    public JsonNodeUnmarshaller<CurrencyExchangeHateosResource, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return CurrencyExchangeHateosResource::unmarshall;
     }
 
     @Override

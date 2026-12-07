@@ -172,15 +172,16 @@ public final class DateTimeSymbolsHateosResource implements HateosResource<Local
     /**
      * Factory that creates a {@link DateTimeSymbolsHateosResource} parse a {@link JsonNode}.
      */
-    static DateTimeSymbolsHateosResource unmarshall(final JsonNode node,
+    static DateTimeSymbolsHateosResource unmarshall(final JsonNode jsonNode,
                                                     final JsonNodeUnmarshallContext context) {
-        Objects.requireNonNull(node, "node");
+        Objects.requireNonNull(jsonNode, "jsonNode");
+        Objects.requireNonNull(context, "context");
 
         LocaleLanguageTag localeLanguageTag = null;
         String localeText = null;
         DateTimeSymbols dateTimeSymbols = null;
 
-        for (final JsonNode child : node.objectOrFail().children()) {
+        for (final JsonNode child : jsonNode.objectOrFail().children()) {
             final JsonPropertyName name = child.name();
             switch (name.value()) {
                 case LOCALE_PROPERTY_STRING:
@@ -202,16 +203,16 @@ public final class DateTimeSymbolsHateosResource implements HateosResource<Local
                     );
                     break;
                 default:
-                    JsonNodeUnmarshallContext.unknownPropertyPresent(name, node);
+                    JsonNodeUnmarshallContext.unknownPropertyPresent(name, jsonNode);
                     break;
             }
         }
 
         if (null == localeLanguageTag) {
-            JsonNodeUnmarshallContext.missingProperty(LOCALE_PROPERTY, node);
+            JsonNodeUnmarshallContext.missingProperty(LOCALE_PROPERTY, jsonNode);
         }
         if (null == dateTimeSymbols) {
-            JsonNodeUnmarshallContext.missingProperty(DATE_TIME_SYMBOLS_PROPERTY, node);
+            JsonNodeUnmarshallContext.missingProperty(DATE_TIME_SYMBOLS_PROPERTY, jsonNode);
         }
 
         return with(

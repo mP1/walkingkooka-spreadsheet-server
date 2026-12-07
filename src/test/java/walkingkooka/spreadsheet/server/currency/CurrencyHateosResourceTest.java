@@ -25,11 +25,11 @@ import walkingkooka.net.http.server.hateos.HateosResourceTesting2;
 import walkingkooka.reflect.PublicClassTesting;
 import walkingkooka.text.HasTextTesting;
 import walkingkooka.text.printer.TreePrintableTesting;
-import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallableTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 
 import java.util.Currency;
@@ -38,7 +38,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public final class CurrencyHateosResourceTest implements HateosResourceTesting2<CurrencyHateosResource, CurrencyCode, JsonNodeMarshallUnmarshallContext>,
     JsonNodeMarshallableTesting2<CurrencyHateosResource, JsonNodeMarshallContext>,
-    JsonNodeUnmarshallerTesting2<CurrencyHateosResource>,
+    JsonNodeUnmarshallerTesting2<JsonNodeUnmarshaller<CurrencyHateosResource, JsonNodeUnmarshallContext>, CurrencyHateosResource, JsonNodeUnmarshallContext>,
     ComparableTesting2<CurrencyHateosResource>,
     HasTextTesting,
     HasCurrencyTesting,
@@ -166,17 +166,13 @@ public final class CurrencyHateosResourceTest implements HateosResourceTesting2<
     }
 
     @Override
-    public CurrencyHateosResource unmarshall(final JsonNode node,
-                                             final JsonNodeUnmarshallContext context) {
-        return CurrencyHateosResource.unmarshall(
-            node,
-            context
-        );
+    public CurrencyHateosResource createJsonMarshallable() {
+        return this.createJsonNodeMarshallingValue();
     }
 
     @Override
-    public CurrencyHateosResource createJsonMarshallable() {
-        return this.createJsonNodeMarshallingValue();
+    public JsonNodeUnmarshaller<CurrencyHateosResource, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return CurrencyHateosResource::unmarshall;
     }
 
     @Override
