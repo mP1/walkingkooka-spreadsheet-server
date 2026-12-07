@@ -154,14 +154,15 @@ public final class CurrencyHateosResource implements HateosResource<CurrencyCode
     /**
      * Factory that creates a {@link CurrencyHateosResource} parse a {@link JsonNode}.
      */
-    static CurrencyHateosResource unmarshall(final JsonNode node,
+    static CurrencyHateosResource unmarshall(final JsonNode jsonNode,
                                              final JsonNodeUnmarshallContext context) {
-        Objects.requireNonNull(node, "node");
+        Objects.requireNonNull(jsonNode, "jsonNode");
+        Objects.requireNonNull(context, "context");
 
         CurrencyCode currencyCode = null;
         String text = null;
 
-        for (JsonNode child : node.objectOrFail().children()) {
+        for (JsonNode child : jsonNode.objectOrFail().children()) {
             final JsonPropertyName name = child.name();
             switch (name.value()) {
                 case CURRENCY_CODE_PROPERTY_STRING:
@@ -177,16 +178,16 @@ public final class CurrencyHateosResource implements HateosResource<CurrencyCode
                     );
                     break;
                 default:
-                    JsonNodeUnmarshallContext.unknownPropertyPresent(name, node);
+                    JsonNodeUnmarshallContext.unknownPropertyPresent(name, jsonNode);
                     break;
             }
         }
 
         if (null == currencyCode) {
-            JsonNodeUnmarshallContext.missingProperty(CURRENCY_CODE_PROPERTY, node);
+            JsonNodeUnmarshallContext.missingProperty(CURRENCY_CODE_PROPERTY, jsonNode);
         }
         if (null == text) {
-            JsonNodeUnmarshallContext.missingProperty(TEXT_PROPERTY, node);
+            JsonNodeUnmarshallContext.missingProperty(TEXT_PROPERTY, jsonNode);
         }
 
         return new CurrencyHateosResource(

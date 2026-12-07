@@ -24,11 +24,11 @@ import walkingkooka.locale.LocaleLanguageTag;
 import walkingkooka.net.http.server.hateos.HateosResourceSetTesting2;
 import walkingkooka.reflect.PublicClassTesting;
 import walkingkooka.text.printer.TreePrintableTesting;
-import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallableTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 
 import java.util.Arrays;
@@ -40,7 +40,7 @@ import static org.junit.jupiter.api.Assertions.assertSame;
 
 public final class DecimalNumberSymbolsHateosResourceSetTest implements HateosResourceSetTesting2<DecimalNumberSymbolsHateosResourceSet, DecimalNumberSymbolsHateosResource, LocaleLanguageTag, JsonNodeMarshallUnmarshallContext>,
     JsonNodeMarshallableTesting2<DecimalNumberSymbolsHateosResourceSet, JsonNodeMarshallContext>,
-    JsonNodeUnmarshallerTesting2<DecimalNumberSymbolsHateosResourceSet>,
+    JsonNodeUnmarshallerTesting2<JsonNodeUnmarshaller<DecimalNumberSymbolsHateosResourceSet, JsonNodeUnmarshallContext>, DecimalNumberSymbolsHateosResourceSet, JsonNodeUnmarshallContext>,
     ImmutableSortedSetTesting<DecimalNumberSymbolsHateosResourceSet, DecimalNumberSymbolsHateosResource>,
     PublicClassTesting<DecimalNumberSymbolsHateosResourceSet>,
     TreePrintableTesting {
@@ -337,12 +337,8 @@ public final class DecimalNumberSymbolsHateosResourceSetTest implements HateosRe
     }
 
     @Override
-    public DecimalNumberSymbolsHateosResourceSet unmarshall(final JsonNode jsonNode,
-                                                            final JsonNodeUnmarshallContext context) {
-        return DecimalNumberSymbolsHateosResourceSet.unmarshall(
-            jsonNode,
-            context
-        );
+    public JsonNodeUnmarshaller<DecimalNumberSymbolsHateosResourceSet, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return DecimalNumberSymbolsHateosResourceSet::unmarshall;
     }
 
     @Override

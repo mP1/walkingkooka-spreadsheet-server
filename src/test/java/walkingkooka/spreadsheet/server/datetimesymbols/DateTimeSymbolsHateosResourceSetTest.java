@@ -22,11 +22,11 @@ import walkingkooka.collect.set.ImmutableSortedSetTesting;
 import walkingkooka.collect.set.SortedSets;
 import walkingkooka.locale.LocaleLanguageTag;
 import walkingkooka.net.http.server.hateos.HateosResourceSetTesting2;
-import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallableTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 
 import java.util.Arrays;
@@ -38,7 +38,7 @@ import static org.junit.jupiter.api.Assertions.assertSame;
 
 public final class DateTimeSymbolsHateosResourceSetTest implements HateosResourceSetTesting2<DateTimeSymbolsHateosResourceSet, DateTimeSymbolsHateosResource, LocaleLanguageTag, JsonNodeMarshallUnmarshallContext>,
     JsonNodeMarshallableTesting2<DateTimeSymbolsHateosResourceSet, JsonNodeMarshallContext>,
-    JsonNodeUnmarshallerTesting2<DateTimeSymbolsHateosResourceSet>,
+    JsonNodeUnmarshallerTesting2<JsonNodeUnmarshaller<DateTimeSymbolsHateosResourceSet, JsonNodeUnmarshallContext>, DateTimeSymbolsHateosResourceSet, JsonNodeUnmarshallContext>,
     ImmutableSortedSetTesting<DateTimeSymbolsHateosResourceSet, DateTimeSymbolsHateosResource> {
 
     private final static DateTimeSymbolsHateosResource EN_AU = DateTimeSymbolsHateosResource.fromLocale(
@@ -476,12 +476,8 @@ public final class DateTimeSymbolsHateosResourceSetTest implements HateosResourc
     }
 
     @Override
-    public DateTimeSymbolsHateosResourceSet unmarshall(final JsonNode jsonNode,
-                                                       final JsonNodeUnmarshallContext context) {
-        return DateTimeSymbolsHateosResourceSet.unmarshall(
-            jsonNode,
-            context
-        );
+    public JsonNodeUnmarshaller<DateTimeSymbolsHateosResourceSet, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return DateTimeSymbolsHateosResourceSet::unmarshall;
     }
 
     @Override

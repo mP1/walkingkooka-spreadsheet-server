@@ -23,12 +23,12 @@ import walkingkooka.collect.list.ListTesting2;
 import walkingkooka.collect.list.Lists;
 import walkingkooka.reflect.PublicClassTesting;
 import walkingkooka.spreadsheet.format.provider.SpreadsheetFormatterSelector;
-import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallableTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 
 import java.util.List;
@@ -37,7 +37,7 @@ public class SpreadsheetFormatterMenuListTest implements ListTesting2<Spreadshee
     PublicClassTesting<SpreadsheetFormatterMenuList>,
     ImmutableListTesting<SpreadsheetFormatterMenuList, SpreadsheetFormatterMenu>,
     JsonNodeMarshallableTesting2<SpreadsheetFormatterMenuList, JsonNodeMarshallContext>,
-    JsonNodeUnmarshallerTesting2<SpreadsheetFormatterMenuList>,
+    JsonNodeUnmarshallerTesting2<JsonNodeUnmarshaller<SpreadsheetFormatterMenuList, JsonNodeUnmarshallContext>, SpreadsheetFormatterMenuList, JsonNodeUnmarshallContext>,
     JsonNodeMarshallerUnmarshallerTesting<SpreadsheetFormatterMenuList, JsonNodeMarshallUnmarshallContext> {
 
     private final static SpreadsheetFormatterMenu MENU1 = SpreadsheetFormatterMenu.with(
@@ -221,12 +221,8 @@ public class SpreadsheetFormatterMenuListTest implements ListTesting2<Spreadshee
     }
 
     @Override
-    public SpreadsheetFormatterMenuList unmarshall(final JsonNode json,
-                                                   final JsonNodeUnmarshallContext context) {
-        return SpreadsheetFormatterMenuList.unmarshall(
-            json,
-            context
-        );
+    public JsonNodeUnmarshaller<SpreadsheetFormatterMenuList, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return SpreadsheetFormatterMenuList::unmarshall;
     }
 
     @Override

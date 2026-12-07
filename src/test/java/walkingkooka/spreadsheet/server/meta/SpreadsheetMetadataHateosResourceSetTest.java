@@ -32,13 +32,14 @@ import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallableTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 
 import java.util.SortedSet;
 
 public final class SpreadsheetMetadataHateosResourceSetTest implements HateosResourceSetTesting2<SpreadsheetMetadataHateosResourceSet, SpreadsheetMetadata, SpreadsheetId, JsonNodeMarshallUnmarshallContext>,
     JsonNodeMarshallableTesting2<SpreadsheetMetadataHateosResourceSet, JsonNodeMarshallContext>,
-    JsonNodeUnmarshallerTesting2<SpreadsheetMetadataHateosResourceSet>,
+    JsonNodeUnmarshallerTesting2<JsonNodeUnmarshaller<SpreadsheetMetadataHateosResourceSet, JsonNodeUnmarshallContext>, SpreadsheetMetadataHateosResourceSet, JsonNodeUnmarshallContext>,
     ImmutableSortedSetTesting<SpreadsheetMetadataHateosResourceSet, SpreadsheetMetadata>,
     HasSpreadsheetMetadataTesting,
     PublicClassTesting<SpreadsheetMetadataHateosResourceSet> {
@@ -118,12 +119,8 @@ public final class SpreadsheetMetadataHateosResourceSetTest implements HateosRes
     }
 
     @Override
-    public SpreadsheetMetadataHateosResourceSet unmarshall(final JsonNode node,
-                                                           final JsonNodeUnmarshallContext context) {
-        return SpreadsheetMetadataHateosResourceSet.unmarshall(
-            node,
-            context
-        );
+    public JsonNodeUnmarshaller<SpreadsheetMetadataHateosResourceSet, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return SpreadsheetMetadataHateosResourceSet::unmarshall;
     }
 
     @Override

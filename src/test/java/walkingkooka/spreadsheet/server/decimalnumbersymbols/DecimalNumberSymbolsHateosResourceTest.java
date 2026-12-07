@@ -25,11 +25,11 @@ import walkingkooka.math.HasDecimalNumberSymbolsTesting;
 import walkingkooka.net.http.server.hateos.HateosResourceTesting2;
 import walkingkooka.reflect.PublicClassTesting;
 import walkingkooka.text.HasTextTesting;
-import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallableTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 
 import java.text.DecimalFormatSymbols;
@@ -40,7 +40,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public final class DecimalNumberSymbolsHateosResourceTest implements HateosResourceTesting2<DecimalNumberSymbolsHateosResource, LocaleLanguageTag, JsonNodeMarshallUnmarshallContext>,
     JsonNodeMarshallableTesting2<DecimalNumberSymbolsHateosResource, JsonNodeMarshallContext>,
-    JsonNodeUnmarshallerTesting2<DecimalNumberSymbolsHateosResource>,
+    JsonNodeUnmarshallerTesting2<JsonNodeUnmarshaller<DecimalNumberSymbolsHateosResource, JsonNodeUnmarshallContext>, DecimalNumberSymbolsHateosResource, JsonNodeUnmarshallContext>,
     ComparableTesting2<DecimalNumberSymbolsHateosResource>,
     HasDecimalNumberSymbolsTesting,
     HasTextTesting,
@@ -241,12 +241,8 @@ public final class DecimalNumberSymbolsHateosResourceTest implements HateosResou
     }
 
     @Override
-    public DecimalNumberSymbolsHateosResource unmarshall(final JsonNode node,
-                                                         final JsonNodeUnmarshallContext context) {
-        return DecimalNumberSymbolsHateosResource.unmarshall(
-            node,
-            context
-        );
+    public JsonNodeUnmarshaller<DecimalNumberSymbolsHateosResource, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return DecimalNumberSymbolsHateosResource::unmarshall;
     }
 
     @Override

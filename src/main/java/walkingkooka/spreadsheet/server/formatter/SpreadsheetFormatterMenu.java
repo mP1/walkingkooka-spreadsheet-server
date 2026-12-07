@@ -143,11 +143,11 @@ public final class SpreadsheetFormatterMenu implements PluginSelectorMenuLike<Sp
     /**
      * Factory that creates a {@link SpreadsheetFormatterMenu} parse a {@link JsonNode}.
      */
-    static SpreadsheetFormatterMenu unmarshall(final JsonNode node,
+    static SpreadsheetFormatterMenu unmarshall(final JsonNode jsonNode,
                                                final JsonNodeUnmarshallContext context) {
         return new SpreadsheetFormatterMenu(
             PluginSelectorMenu.unmarshall(
-                node,
+                jsonNode,
                 context,
                 SpreadsheetFormatterSelector.class
             )

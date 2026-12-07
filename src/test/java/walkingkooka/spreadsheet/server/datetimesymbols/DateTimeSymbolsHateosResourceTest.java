@@ -25,12 +25,12 @@ import walkingkooka.locale.LocaleLanguageTag;
 import walkingkooka.net.http.server.hateos.HateosResourceTesting2;
 import walkingkooka.reflect.PublicClassTesting;
 import walkingkooka.text.HasTextTesting;
-import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 
 import java.text.DateFormatSymbols;
@@ -41,7 +41,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public final class DateTimeSymbolsHateosResourceTest implements HateosResourceTesting2<DateTimeSymbolsHateosResource, LocaleLanguageTag, JsonNodeMarshallUnmarshallContext>,
     JsonNodeMarshallerTesting2<JsonNodeMarshaller<DateTimeSymbolsHateosResource, JsonNodeMarshallContext>, DateTimeSymbolsHateosResource, JsonNodeMarshallContext>,
-    JsonNodeUnmarshallerTesting2<DateTimeSymbolsHateosResource>,
+    JsonNodeUnmarshallerTesting2<JsonNodeUnmarshaller<DateTimeSymbolsHateosResource, JsonNodeUnmarshallContext>, DateTimeSymbolsHateosResource, JsonNodeUnmarshallContext>,
     ComparableTesting2<DateTimeSymbolsHateosResource>,
     HasDateTimeSymbolsTesting,
     HasTextTesting,
@@ -291,12 +291,8 @@ public final class DateTimeSymbolsHateosResourceTest implements HateosResourceTe
     }
 
     @Override
-    public DateTimeSymbolsHateosResource unmarshall(final JsonNode node,
-                                                    final JsonNodeUnmarshallContext context) {
-        return DateTimeSymbolsHateosResource.unmarshall(
-            node,
-            context
-        );
+    public JsonNodeUnmarshaller<DateTimeSymbolsHateosResource, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return DateTimeSymbolsHateosResource::unmarshall;
     }
 
     @Override
