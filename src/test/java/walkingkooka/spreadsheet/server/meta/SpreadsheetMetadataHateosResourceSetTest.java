@@ -114,7 +114,7 @@ public final class SpreadsheetMetadataHateosResourceSetTest implements HateosRes
     }
 
     @Override
-    public SpreadsheetMetadataHateosResourceSet createJsonMarshallable() {
+    public SpreadsheetMetadataHateosResourceSet createJsonNodeMarshallable() {
         return this.createJsonNodeMarshallingValue();
     }
 

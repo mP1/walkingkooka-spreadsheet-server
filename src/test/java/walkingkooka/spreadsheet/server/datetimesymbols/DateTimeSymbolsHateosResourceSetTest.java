@@ -471,7 +471,7 @@ public final class DateTimeSymbolsHateosResourceSetTest implements HateosResourc
     }
 
     @Override
-    public DateTimeSymbolsHateosResourceSet createJsonMarshallable() {
+    public DateTimeSymbolsHateosResourceSet createJsonNodeMarshallable() {
         return this.createJsonNodeMarshallingValue();
     }
 

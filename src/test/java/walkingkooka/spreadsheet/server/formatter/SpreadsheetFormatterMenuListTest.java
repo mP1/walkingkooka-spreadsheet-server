@@ -216,7 +216,7 @@ public class SpreadsheetFormatterMenuListTest implements ListTesting2<Spreadshee
     }
 
     @Override
-    public SpreadsheetFormatterMenuList createJsonMarshallable() {
+    public SpreadsheetFormatterMenuList createJsonNodeMarshallable() {
         return this.createJsonNodeMarshallingValue();
     }
 

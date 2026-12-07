@@ -629,7 +629,7 @@ public final class SpreadsheetFormatterSelectorEditTest implements ParseStringTe
     }
 
     @Override
-    public SpreadsheetFormatterSelectorEdit createJsonMarshallable() {
+    public SpreadsheetFormatterSelectorEdit createJsonNodeMarshallable() {
         return this.createJsonNodeMarshallingValue();
     }
 

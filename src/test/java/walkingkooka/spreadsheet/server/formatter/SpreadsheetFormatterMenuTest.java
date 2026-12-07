@@ -276,7 +276,7 @@ public final class SpreadsheetFormatterMenuTest implements PluginSelectorMenuLik
     // json.............................................................................................................
 
     @Override
-    public SpreadsheetFormatterMenu createJsonMarshallable() {
+    public SpreadsheetFormatterMenu createJsonNodeMarshallable() {
         return this.createObject();
     }
 

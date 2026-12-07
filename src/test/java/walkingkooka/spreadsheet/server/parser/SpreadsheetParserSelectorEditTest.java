@@ -614,7 +614,7 @@ public final class SpreadsheetParserSelectorEditTest implements ParseStringTesti
     }
 
     @Override
-    public SpreadsheetParserSelectorEdit createJsonMarshallable() {
+    public SpreadsheetParserSelectorEdit createJsonNodeMarshallable() {
         return this.createJsonNodeMarshallingValue();
     }
 

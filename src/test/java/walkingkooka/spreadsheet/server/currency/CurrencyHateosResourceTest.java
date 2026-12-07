@@ -166,7 +166,7 @@ public final class CurrencyHateosResourceTest implements HateosResourceTesting2<
     }
 
     @Override
-    public CurrencyHateosResource createJsonMarshallable() {
+    public CurrencyHateosResource createJsonNodeMarshallable() {
         return this.createJsonNodeMarshallingValue();
     }
 

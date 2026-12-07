@@ -236,7 +236,7 @@ public final class DecimalNumberSymbolsHateosResourceTest implements HateosResou
     }
 
     @Override
-    public DecimalNumberSymbolsHateosResource createJsonMarshallable() {
+    public DecimalNumberSymbolsHateosResource createJsonNodeMarshallable() {
         return this.createJsonNodeMarshallingValue();
     }
 

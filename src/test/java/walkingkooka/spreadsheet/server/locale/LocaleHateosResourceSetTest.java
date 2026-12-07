@@ -298,7 +298,7 @@ public final class LocaleHateosResourceSetTest implements HateosResourceSetTesti
     }
 
     @Override
-    public LocaleHateosResourceSet createJsonMarshallable() {
+    public LocaleHateosResourceSet createJsonNodeMarshallable() {
         return this.createJsonNodeMarshallingValue();
     }
 
