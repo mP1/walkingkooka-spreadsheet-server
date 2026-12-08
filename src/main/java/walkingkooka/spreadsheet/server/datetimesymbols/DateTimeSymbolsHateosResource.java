@@ -31,6 +31,7 @@ import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.JsonPropertyName;
 import walkingkooka.tree.json.marshall.JsonNodeContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallable;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
 import java.text.DateFormatSymbols;
@@ -42,6 +43,7 @@ public final class DateTimeSymbolsHateosResource implements HateosResource<Local
     HasValue<DateTimeSymbols>,
     HasText,
     Comparable<DateTimeSymbolsHateosResource>,
+    JsonNodeMarshallable<JsonNodeMarshallContext>,
     TreePrintable {
 
     public final static HateosResourceName HATEOS_RESOURCE_NAME = HateosResourceName.with("dateTimeSymbols");
@@ -222,7 +224,10 @@ public final class DateTimeSymbolsHateosResource implements HateosResource<Local
         );
     }
 
-    private JsonNode marshall(final JsonNodeMarshallContext context) {
+    @Override
+    public JsonNode marshall(final JsonNodeMarshallContext context) {
+        Objects.requireNonNull(context, "context");
+
         return JsonNode.object()
             .set(LOCALE_PROPERTY, context.marshall(this.localeLanguageTag))
             .set(TEXT_PROPERTY, context.marshall(this.localeText))
