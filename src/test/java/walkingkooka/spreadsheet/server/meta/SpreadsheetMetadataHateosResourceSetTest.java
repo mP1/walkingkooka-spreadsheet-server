@@ -255,7 +255,7 @@ public final class SpreadsheetMetadataHateosResourceSetTest implements HateosRes
                 "      properties-to-decimal-number-symbols\n" +
                 "      properties-to-spreadsheet-metadata\n" +
                 "      properties-to-text-style\n" +
-                "      semi-colon\n" +
+                "      semi-colon-string-list\n" +
                 "      simple\n" +
                 "      spreadsheet-cell-set\n" +
                 "      spreadsheet-id-to-spreadsheet-metadata\n" +
