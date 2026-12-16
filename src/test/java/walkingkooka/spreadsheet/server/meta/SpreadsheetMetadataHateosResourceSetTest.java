@@ -272,6 +272,7 @@ public final class SpreadsheetMetadataHateosResourceSetTest implements HateosRes
                 "      storage-binary-to-storage-value-json\n" +
                 "      storage-binary-to-storage-value-pipe-string-list\n" +
                 "      storage-binary-to-storage-value-properties\n" +
+                "      storage-binary-to-storage-value-semi-colon-string-list\n" +
                 "      storage-binary-to-storage-value-tsv\n" +
                 "      storage-binary-to-storage-value-txt\n" +
                 "      storage-value-info-list-to-text\n" +
