@@ -12571,6 +12571,15 @@ public final class SpreadsheetHttpServerTest implements PublicClassTesting<Sprea
                                 "    ]\n" +
                                 "  },\n",
                                 "  {\n" +
+                                "    \"name\": \"text-to-semi-colon-string-list\",\n" +
+                                "    \"values\": [\n" +
+                                "      {\n" +
+                                "        \"value\": \"SemiColon 1;SemiColon 2\",\n" +
+                                "        \"type\": \"walkingkooka.collect.list.SemiColonStringList\"\n" +
+                                "      }\n" +
+                                "    ]\n" +
+                                "  },\n",
+                                "  {\n" +
                                 "    \"name\": \"text-to-storage-path\",\n" +
                                 "    \"values\": [\n" +
                                 "      {\n" +
