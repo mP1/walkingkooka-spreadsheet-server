@@ -12027,6 +12027,21 @@ public final class SpreadsheetHttpServerTest implements PublicClassTesting<Sprea
                                 "    ]\n" +
                                 "  },\n",
                                 "  {\n" +
+                                "    \"name\": \"storage-binary-to-storage-value-pipe-string-list\",\n" +
+                                "    \"values\": [\n" +
+                                "      {\n" +
+                                "        \"value\": {\n" +
+                                "          \"type\": \"storage-binary\",\n" +
+                                "          \"value\": {\n" +
+                                "            \"path\": \"/file1/file2.psv\",\n" +
+                                "            \"binary\": \"UGlwZSAxfFBpcGUgMg==\"\n" +
+                                "          }\n" +
+                                "        },\n" +
+                                "        \"type\": \"walkingkooka.storage.StorageValue\"\n" +
+                                "      }\n" +
+                                "    ]\n" +
+                                "  },\n",
+                                "  {\n" +
                                 "    \"name\": \"storage-binary-to-storage-value-properties\",\n" +
                                 "    \"values\": [\n" +
                                 "      {\n" +
