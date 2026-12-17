@@ -12057,6 +12057,21 @@ public final class SpreadsheetHttpServerTest implements PublicClassTesting<Sprea
                                 "    ]\n" +
                                 "  },\n",
                                 "  {\n" +
+                                "    \"name\": \"storage-binary-to-storage-value-semi-colon-string-list\",\n" +
+                                "    \"values\": [\n" +
+                                "      {\n" +
+                                "        \"value\": {\n" +
+                                "          \"type\": \"storage-binary\",\n" +
+                                "          \"value\": {\n" +
+                                "            \"path\": \"/file1/file2.ssv\",\n" +
+                                "            \"binary\": \"U2VtaUNvbG9uIDE7U2VtaUNvbG9uIDI=\"\n" +
+                                "          }\n" +
+                                "        },\n" +
+                                "        \"type\": \"walkingkooka.storage.StorageValue\"\n" +
+                                "      }\n" +
+                                "    ]\n" +
+                                "  },\n",
+                                "  {\n" +
                                 "    \"name\": \"storage-binary-to-storage-value-tsv\",\n" +
                                 "    \"values\": [\n" +
                                 "      {\n" +
@@ -12189,6 +12204,24 @@ public final class SpreadsheetHttpServerTest implements PublicClassTesting<Sprea
                                 "              }\n" +
                                 "            },\n" +
                                 "            \"contentType\": \"application/json\"\n" +
+                                "          }\n" +
+                                "        },\n" +
+                                "        \"type\": \"walkingkooka.storage.StorageBinary\"\n" +
+                                "      }\n" +
+                                "    ]\n" +
+                                "  },\n",
+                                "  {\n" +
+                                "    \"name\": \"storage-value-to-storage-binary-pipe-string-list\",\n" +
+                                "    \"values\": [\n" +
+                                "      {\n" +
+                                "        \"value\": {\n" +
+                                "          \"type\": \"storage-value\",\n" +
+                                "          \"value\": {\n" +
+                                "            \"path\": \"/file1/file2.psv\",\n" +
+                                "            \"value\": {\n" +
+                                "              \"type\": \"pipe-string-list\",\n" +
+                                "              \"value\": \"Pipe 1|Pipe 2\"\n" +
+                                "            }\n" +
                                 "          }\n" +
                                 "        },\n" +
                                 "        \"type\": \"walkingkooka.storage.StorageBinary\"\n" +
