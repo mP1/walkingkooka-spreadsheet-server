@@ -9552,7 +9552,7 @@ public final class SpreadsheetHttpServerTest implements PublicClassTesting<Sprea
                        String.join(
                            "",
                             "[\n" +
-                                "  {\n",
+                                "  {\n" +
                                 "    \"name\": \"binary\",\n" +
                                 "    \"values\": [\n" +
                                 "      {\n" +
@@ -9574,8 +9574,8 @@ public final class SpreadsheetHttpServerTest implements PublicClassTesting<Sprea
                                 "        \"type\": \"java.lang.String\"\n" +
                                 "      }\n" +
                                 "    ]\n" +
-                                "  },\n" +
-                                "  {\n",
+                                "  },\n",
+                                "  {\n" +
                                 "    \"name\": \"boolean\",\n" +
                                 "    \"values\": [\n" +
                                 "      {\n" +
@@ -9623,8 +9623,8 @@ public final class SpreadsheetHttpServerTest implements PublicClassTesting<Sprea
                                 "        \"type\": \"java.lang.String\"\n" +
                                 "      }\n" +
                                 "    ]\n" +
-                                "  },\n" +
-                                "  {\n",
+                                "  },\n",
+                                "  {\n" +
                                 "    \"name\": \"collection-to\",\n" +
                                 "    \"values\": [\n" +
                                 "      {\n" +
@@ -9799,8 +9799,8 @@ public final class SpreadsheetHttpServerTest implements PublicClassTesting<Sprea
                                 "        \"type\": \"java.time.LocalTime\"\n" +
                                 "      }\n" +
                                 "    ]\n" +
-                                "  },\n" +
-                                "  {\n",
+                                "  },\n",
+                                "  {\n" +
                                 "    \"name\": \"collection-to-list\",\n" +
                                 "    \"values\": [\n" +
                                 "      {\n" +
@@ -9895,8 +9895,8 @@ public final class SpreadsheetHttpServerTest implements PublicClassTesting<Sprea
                                 "        \"type\": \"walkingkooka.collect.list.StringList\"\n" +
                                 "      }\n" +
                                 "    ]\n" +
-                                "  },\n" +
-                                "  {\n",
+                                "  },\n",
+                                "  {\n" +
                                 "    \"name\": \"color\",\n" +
                                 "    \"values\": [\n" +
                                 "      {\n" +
@@ -10222,8 +10222,8 @@ public final class SpreadsheetHttpServerTest implements PublicClassTesting<Sprea
                                 "        \"type\": \"java.math.BigDecimal\"\n" +
                                 "      }\n" +
                                 "    ]\n" +
-                                "  },\n" +
-                                "  {\n",
+                                "  },\n",
+                                "  {\n" +
                                 "    \"name\": \"currency\",\n" +
                                 "    \"values\": [\n" +
                                 "      {\n" +
@@ -10740,8 +10740,8 @@ public final class SpreadsheetHttpServerTest implements PublicClassTesting<Sprea
                                 "        \"type\": \"walkingkooka.currency.CurrencyValue\"\n" +
                                 "      }\n" +
                                 "    ]\n" +
-                                "  },\n" +
-                                "  {\n",
+                                "  },\n",
+                                "  {\n" +
                                 "    \"name\": \"date-time\",\n" +
                                 "    \"values\": [\n" +
                                 "      {\n" +
@@ -10979,8 +10979,8 @@ public final class SpreadsheetHttpServerTest implements PublicClassTesting<Sprea
                                 "        \"type\": \"walkingkooka.tree.expression.ExpressionNumber\"\n" +
                                 "      }\n" +
                                 "    ]\n" +
-                                "  },\n" +
-                                "  {\n",
+                                "  },\n",
+                                "  {\n" +
                                 "    \"name\": \"date-time-symbols\",\n" +
                                 "    \"values\": [\n" +
                                 "      {\n" +
@@ -11090,8 +11090,8 @@ public final class SpreadsheetHttpServerTest implements PublicClassTesting<Sprea
                                 "        \"type\": \"walkingkooka.datetime.DateTimeSymbols\"\n" +
                                 "      }\n" +
                                 "    ]\n" +
-                                "  },\n" +
-                                "  {\n",
+                                "  },\n",
+                                "  {\n" +
                                 "    \"name\": \"decimal-number-symbols\",\n" +
                                 "    \"values\": [\n" +
                                 "      {\n" +
@@ -11208,8 +11208,8 @@ public final class SpreadsheetHttpServerTest implements PublicClassTesting<Sprea
                                 "        \"type\": \"walkingkooka.math.DecimalNumberSymbols\"\n" +
                                 "      }\n" +
                                 "    ]\n" +
-                                "  },\n" +
-                                "  {\n",
+                                "  },\n",
+                                "  {\n" +
                                 "    \"name\": \"environment\",\n" +
                                 "    \"values\": [\n" +
                                 "      {\n" +
@@ -11252,17 +11252,33 @@ public final class SpreadsheetHttpServerTest implements PublicClassTesting<Sprea
                                 "        \"type\": \"walkingkooka.Binary\"\n" +
                                 "      }\n" +
                                 "    ]\n" +
-                                "  },\n" +
-                                "  {\n",
+                                "  },\n",
+                                "  {\n" +
                                 "    \"name\": \"expression\",\n" +
                                 "    \"values\": [\n" +
                                 "      {\n" +
                                 "        \"value\": \"1+sum(2)\",\n" +
                                 "        \"type\": \"walkingkooka.tree.expression.Expression\"\n" +
+                                "      },\n" +
+                                "      {\n" +
+                                "        \"value\": {\n" +
+                                "          \"type\": \"spreadsheet-cell\",\n" +
+                                "          \"value\": {\n" +
+                                "            \"A1\": {\n" +
+                                "              \"formula\": {\n" +
+                                "                \"expression\": {\n" +
+                                "                  \"type\": \"value-expression\",\n" +
+                                "                  \"value\": \"Expression String Value\"\n" +
+                                "                }\n" +
+                                "              }\n" +
+                                "            }\n" +
+                                "          }\n" +
+                                "        },\n" +
+                                "        \"type\": \"walkingkooka.tree.expression.Expression\"\n" +
                                 "      }\n" +
                                 "    ]\n" +
-                                "  },\n" +
-                                "  {\n",
+                                "  },\n",
+                                "  {\n" +
                                 "    \"name\": \"json\",\n" +
                                 "    \"values\": [\n" +
                                 "      {\n" +
@@ -11350,8 +11366,8 @@ public final class SpreadsheetHttpServerTest implements PublicClassTesting<Sprea
                                 "        \"type\": \"walkingkooka.tree.json.select.JsonSelector\"\n" +
                                 "      }\n" +
                                 "    ]\n" +
-                                "  },\n" +
-                                "  {\n",
+                                "  },\n",
+                                "  {\n" +
                                 "    \"name\": \"locale\",\n" +
                                 "    \"values\": [\n" +
                                 "      {\n" +
@@ -11571,8 +11587,8 @@ public final class SpreadsheetHttpServerTest implements PublicClassTesting<Sprea
                                 "        \"type\": \"walkingkooka.locale.LocaleLanguageTag\"\n" +
                                 "      }\n" +
                                 "    ]\n" +
-                                "  },\n" +
-                                "  {\n",
+                                "  },\n",
+                                "  {\n" +
                                 "    \"name\": \"net\",\n" +
                                 "    \"values\": [\n" +
                                 "      {\n" +
@@ -11608,8 +11624,8 @@ public final class SpreadsheetHttpServerTest implements PublicClassTesting<Sprea
                                 "        \"type\": \"walkingkooka.net.HasHostAddress\"\n" +
                                 "      }\n" +
                                 "    ]\n" +
-                                "  },\n" +
-                                "  {\n",
+                                "  },\n",
+                                "  {\n" +
                                 "    \"name\": \"number\",\n" +
                                 "    \"values\": [\n" +
                                 "      {\n" +
@@ -11703,8 +11719,8 @@ public final class SpreadsheetHttpServerTest implements PublicClassTesting<Sprea
                                 "        \"type\": \"java.math.BigDecimal\"\n" +
                                 "      }\n" +
                                 "    ]\n" +
-                                "  },\n" +
-                                "  {\n",
+                                "  },\n",
+                                "  {\n" +
                                 "    \"name\": \"number-to-color\",\n" +
                                 "    \"values\": [\n" +
                                 "      {\n" +
@@ -11729,8 +11745,8 @@ public final class SpreadsheetHttpServerTest implements PublicClassTesting<Sprea
                                 "        \"type\": \"walkingkooka.color.RgbColor\"\n" +
                                 "      }\n" +
                                 "    ]\n" +
-                                "  },\n" +
-                                "  {\n",
+                                "  },\n",
+                                "  {\n" +
                                 "    \"name\": \"optional-to\",\n" +
                                 "    \"values\": [\n" +
                                 "      {\n" +
@@ -11924,8 +11940,8 @@ public final class SpreadsheetHttpServerTest implements PublicClassTesting<Sprea
                                 "        \"type\": \"java.time.LocalTime\"\n" +
                                 "      }\n" +
                                 "    ]\n" +
-                                "  },\n" +
-                                "  {\n",
+                                "  },\n",
+                                "  {\n" +
                                 "    \"name\": \"properties\",\n" +
                                 "    \"values\": [\n" +
                                 "      {\n" +
@@ -11939,8 +11955,8 @@ public final class SpreadsheetHttpServerTest implements PublicClassTesting<Sprea
                                 "        \"type\": \"walkingkooka.props.Properties\"\n" +
                                 "      }\n" +
                                 "    ]\n" +
-                                "  },\n" +
-                                "  {\n",
+                                "  },\n",
+                                "  {\n" +
                                 "    \"name\": \"storage-binary-to-storage-value-binary\",\n" +
                                 "    \"values\": [\n" +
                                 "      {\n" +
@@ -11967,8 +11983,8 @@ public final class SpreadsheetHttpServerTest implements PublicClassTesting<Sprea
                                 "        \"type\": \"walkingkooka.storage.StorageBinary\"\n" +
                                 "      }\n" +
                                 "    ]\n" +
-                                "  },\n" +
-                                "  {\n",
+                                "  },\n",
+                                "  {\n" +
                                 "    \"name\": \"storage-binary-to-storage-value-csv\",\n" +
                                 "    \"values\": [\n" +
                                 "      {\n" +
@@ -11982,8 +11998,8 @@ public final class SpreadsheetHttpServerTest implements PublicClassTesting<Sprea
                                 "        \"type\": \"walkingkooka.storage.StorageValue\"\n" +
                                 "      }\n" +
                                 "    ]\n" +
-                                "  },\n" +
-                                "  {\n",
+                                "  },\n",
+                                "  {\n" +
                                 "    \"name\": \"storage-binary-to-storage-value-environment\",\n" +
                                 "    \"values\": [\n" +
                                 "      {\n" +
@@ -11997,8 +12013,8 @@ public final class SpreadsheetHttpServerTest implements PublicClassTesting<Sprea
                                 "        \"type\": \"walkingkooka.storage.StorageValue\"\n" +
                                 "      }\n" +
                                 "    ]\n" +
-                                "  },\n" +
-                                "  {\n",
+                                "  },\n",
+                                "  {\n" +
                                 "    \"name\": \"storage-binary-to-storage-value-expression\",\n" +
                                 "    \"values\": [\n" +
                                 "      {\n" +
@@ -12012,8 +12028,8 @@ public final class SpreadsheetHttpServerTest implements PublicClassTesting<Sprea
                                 "        \"type\": \"walkingkooka.storage.StorageValue\"\n" +
                                 "      }\n" +
                                 "    ]\n" +
-                                "  },\n" +
-                                "  {\n",
+                                "  },\n",
+                                "  {\n" +
                                 "    \"name\": \"storage-binary-to-storage-value-json\",\n" +
                                 "    \"values\": [\n" +
                                 "      {\n" +
@@ -12027,8 +12043,8 @@ public final class SpreadsheetHttpServerTest implements PublicClassTesting<Sprea
                                 "        \"type\": \"walkingkooka.storage.StorageValue\"\n" +
                                 "      }\n" +
                                 "    ]\n" +
-                                "  },\n" +
-                                "  {\n",
+                                "  },\n",
+                                "  {\n" +
                                 "    \"name\": \"storage-binary-to-storage-value-pipe-string-list\",\n" +
                                 "    \"values\": [\n" +
                                 "      {\n" +
@@ -12042,8 +12058,8 @@ public final class SpreadsheetHttpServerTest implements PublicClassTesting<Sprea
                                 "        \"type\": \"walkingkooka.storage.StorageValue\"\n" +
                                 "      }\n" +
                                 "    ]\n" +
-                                "  },\n" +
-                                "  {\n",
+                                "  },\n",
+                                "  {\n" +
                                 "    \"name\": \"storage-binary-to-storage-value-properties\",\n" +
                                 "    \"values\": [\n" +
                                 "      {\n" +
@@ -12057,8 +12073,8 @@ public final class SpreadsheetHttpServerTest implements PublicClassTesting<Sprea
                                 "        \"type\": \"walkingkooka.storage.StorageValue\"\n" +
                                 "      }\n" +
                                 "    ]\n" +
-                                "  },\n" +
-                                "  {\n",
+                                "  },\n",
+                                "  {\n" +
                                 "    \"name\": \"storage-binary-to-storage-value-semi-colon-string-list\",\n" +
                                 "    \"values\": [\n" +
                                 "      {\n" +
@@ -12072,8 +12088,8 @@ public final class SpreadsheetHttpServerTest implements PublicClassTesting<Sprea
                                 "        \"type\": \"walkingkooka.storage.StorageValue\"\n" +
                                 "      }\n" +
                                 "    ]\n" +
-                                "  },\n" +
-                                "  {\n",
+                                "  },\n",
+                                "  {\n" +
                                 "    \"name\": \"storage-binary-to-storage-value-tsv\",\n" +
                                 "    \"values\": [\n" +
                                 "      {\n" +
@@ -12087,8 +12103,8 @@ public final class SpreadsheetHttpServerTest implements PublicClassTesting<Sprea
                                 "        \"type\": \"walkingkooka.storage.StorageValue\"\n" +
                                 "      }\n" +
                                 "    ]\n" +
-                                "  },\n" +
-                                "  {\n",
+                                "  },\n",
+                                "  {\n" +
                                 "    \"name\": \"storage-binary-to-storage-value-txt\",\n" +
                                 "    \"values\": [\n" +
                                 "      {\n" +
@@ -12102,8 +12118,8 @@ public final class SpreadsheetHttpServerTest implements PublicClassTesting<Sprea
                                 "        \"type\": \"walkingkooka.storage.StorageValue\"\n" +
                                 "      }\n" +
                                 "    ]\n" +
-                                "  },\n" +
-                                "  {\n",
+                                "  },\n",
+                                "  {\n" +
                                 "    \"name\": \"storage-value-info-list-to-text\",\n" +
                                 "    \"values\": [\n" +
                                 "      {\n" +
@@ -12124,8 +12140,8 @@ public final class SpreadsheetHttpServerTest implements PublicClassTesting<Sprea
                                 "        \"type\": \"java.lang.String\"\n" +
                                 "      }\n" +
                                 "    ]\n" +
-                                "  },\n" +
-                                "  {\n",
+                                "  },\n",
+                                "  {\n" +
                                 "    \"name\": \"storage-value-to-storage-binary-binary\",\n" +
                                 "    \"values\": [\n" +
                                 "      {\n" +
@@ -12142,8 +12158,8 @@ public final class SpreadsheetHttpServerTest implements PublicClassTesting<Sprea
                                 "        \"type\": \"walkingkooka.storage.StorageBinary\"\n" +
                                 "      }\n" +
                                 "    ]\n" +
-                                "  },\n" +
-                                "  {\n",
+                                "  },\n",
+                                "  {\n" +
                                 "    \"name\": \"storage-value-to-storage-binary-csv\",\n" +
                                 "    \"values\": [\n" +
                                 "      {\n" +
@@ -12160,8 +12176,8 @@ public final class SpreadsheetHttpServerTest implements PublicClassTesting<Sprea
                                 "        \"type\": \"walkingkooka.storage.StorageBinary\"\n" +
                                 "      }\n" +
                                 "    ]\n" +
-                                "  },\n" +
-                                "  {\n",
+                                "  },\n",
+                                "  {\n" +
                                 "    \"name\": \"storage-value-to-storage-binary-environment\",\n" +
                                 "    \"values\": [\n" +
                                 "      {\n" +
@@ -12175,8 +12191,8 @@ public final class SpreadsheetHttpServerTest implements PublicClassTesting<Sprea
                                 "        \"type\": \"walkingkooka.storage.StorageBinary\"\n" +
                                 "      }\n" +
                                 "    ]\n" +
-                                "  },\n" +
-                                "  {\n",
+                                "  },\n",
+                                "  {\n" +
                                 "    \"name\": \"storage-value-to-storage-binary-expression\",\n" +
                                 "    \"values\": [\n" +
                                 "      {\n" +
@@ -12190,8 +12206,8 @@ public final class SpreadsheetHttpServerTest implements PublicClassTesting<Sprea
                                 "        \"type\": \"walkingkooka.storage.StorageBinary\"\n" +
                                 "      }\n" +
                                 "    ]\n" +
-                                "  },\n" +
-                                "  {\n",
+                                "  },\n",
+                                "  {\n" +
                                 "    \"name\": \"storage-value-to-storage-binary-json\",\n" +
                                 "    \"values\": [\n" +
                                 "      {\n" +
@@ -12211,8 +12227,8 @@ public final class SpreadsheetHttpServerTest implements PublicClassTesting<Sprea
                                 "        \"type\": \"walkingkooka.storage.StorageBinary\"\n" +
                                 "      }\n" +
                                 "    ]\n" +
-                                "  },\n" +
-                                "  {\n",
+                                "  },\n",
+                                "  {\n" +
                                 "    \"name\": \"storage-value-to-storage-binary-pipe-string-list\",\n" +
                                 "    \"values\": [\n" +
                                 "      {\n" +
@@ -12229,8 +12245,8 @@ public final class SpreadsheetHttpServerTest implements PublicClassTesting<Sprea
                                 "        \"type\": \"walkingkooka.storage.StorageBinary\"\n" +
                                 "      }\n" +
                                 "    ]\n" +
-                                "  },\n" +
-                                "  {\n",
+                                "  },\n",
+                                "  {\n" +
                                 "    \"name\": \"storage-value-to-storage-binary-properties\",\n" +
                                 "    \"values\": [\n" +
                                 "      {\n" +
@@ -12249,8 +12265,8 @@ public final class SpreadsheetHttpServerTest implements PublicClassTesting<Sprea
                                 "        \"type\": \"walkingkooka.storage.StorageBinary\"\n" +
                                 "      }\n" +
                                 "    ]\n" +
-                                "  },\n" +
-                                "  {\n",
+                                "  },\n",
+                                "  {\n" +
                                 "    \"name\": \"storage-value-to-storage-binary-semi-colon-string-list\",\n" +
                                 "    \"values\": [\n" +
                                 "      {\n" +
@@ -12267,8 +12283,8 @@ public final class SpreadsheetHttpServerTest implements PublicClassTesting<Sprea
                                 "        \"type\": \"walkingkooka.storage.StorageBinary\"\n" +
                                 "      }\n" +
                                 "    ]\n" +
-                                "  },\n" +
-                                "  {\n",
+                                "  },\n",
+                                "  {\n" +
                                 "    \"name\": \"storage-value-to-storage-binary-tsv\",\n" +
                                 "    \"values\": [\n" +
                                 "      {\n" +
@@ -12285,8 +12301,8 @@ public final class SpreadsheetHttpServerTest implements PublicClassTesting<Sprea
                                 "        \"type\": \"walkingkooka.storage.StorageBinary\"\n" +
                                 "      }\n" +
                                 "    ]\n" +
-                                "  },\n" +
-                                "  {\n",
+                                "  },\n",
+                                "  {\n" +
                                 "    \"name\": \"storage-value-to-storage-binary-txt\",\n" +
                                 "    \"values\": [\n" +
                                 "      {\n" +
@@ -12300,8 +12316,8 @@ public final class SpreadsheetHttpServerTest implements PublicClassTesting<Sprea
                                 "        \"type\": \"walkingkooka.storage.StorageBinary\"\n" +
                                 "      }\n" +
                                 "    ]\n" +
-                                "  },\n" +
-                                "  {\n",
+                                "  },\n",
+                                "  {\n" +
                                 "    \"name\": \"style\",\n" +
                                 "    \"values\": [\n" +
                                 "      {\n" +
@@ -12361,8 +12377,8 @@ public final class SpreadsheetHttpServerTest implements PublicClassTesting<Sprea
                                 "        \"type\": \"walkingkooka.tree.text.TextStylePropertyName\"\n" +
                                 "      }\n" +
                                 "    ]\n" +
-                                "  },\n" +
-                                "  {\n",
+                                "  },\n",
+                                "  {\n" +
                                 "    \"name\": \"template\",\n" +
                                 "    \"values\": [\n" +
                                 "      {\n" +
@@ -12373,8 +12389,8 @@ public final class SpreadsheetHttpServerTest implements PublicClassTesting<Sprea
                                 "        \"type\": \"walkingkooka.template.TemplateValueName\"\n" +
                                 "      }\n" +
                                 "    ]\n" +
-                                "  },\n" +
-                                "  {\n",
+                                "  },\n",
+                                "  {\n" +
                                 "    \"name\": \"text\",\n" +
                                 "    \"values\": [\n" +
                                 "      {\n" +
@@ -12455,8 +12471,8 @@ public final class SpreadsheetHttpServerTest implements PublicClassTesting<Sprea
                                 "        \"type\": \"walkingkooka.text.LineEnding\"\n" +
                                 "      }\n" +
                                 "    ]\n" +
-                                "  },\n" +
-                                "  {\n",
+                                "  },\n",
+                                "  {\n" +
                                 "    \"name\": \"text-node\",\n" +
                                 "    \"values\": [\n" +
                                 "      {\n" +
@@ -12514,8 +12530,8 @@ public final class SpreadsheetHttpServerTest implements PublicClassTesting<Sprea
                                 "        \"type\": \"walkingkooka.tree.text.TextNode\"\n" +
                                 "      }\n" +
                                 "    ]\n" +
-                                "  },\n" +
-                                "  {\n",
+                                "  },\n",
+                                "  {\n" +
                                 "    \"name\": \"text-to-boolean-list\",\n" +
                                 "    \"values\": [\n" +
                                 "      {\n" +
@@ -12523,8 +12539,8 @@ public final class SpreadsheetHttpServerTest implements PublicClassTesting<Sprea
                                 "        \"type\": \"walkingkooka.collect.list.BooleanList\"\n" +
                                 "      }\n" +
                                 "    ]\n" +
-                                "  },\n" +
-                                "  {\n",
+                                "  },\n",
+                                "  {\n" +
                                 "    \"name\": \"text-to-color\",\n" +
                                 "    \"values\": [\n" +
                                 "      {\n" +
@@ -12532,8 +12548,8 @@ public final class SpreadsheetHttpServerTest implements PublicClassTesting<Sprea
                                 "        \"type\": \"walkingkooka.color.Color\"\n" +
                                 "      }\n" +
                                 "    ]\n" +
-                                "  },\n" +
-                                "  {\n",
+                                "  },\n",
+                                "  {\n" +
                                 "    \"name\": \"text-to-csv-string-list\",\n" +
                                 "    \"values\": [\n" +
                                 "      {\n" +
@@ -12541,8 +12557,8 @@ public final class SpreadsheetHttpServerTest implements PublicClassTesting<Sprea
                                 "        \"type\": \"walkingkooka.collect.list.CsvStringList\"\n" +
                                 "      }\n" +
                                 "    ]\n" +
-                                "  },\n" +
-                                "  {\n",
+                                "  },\n",
+                                "  {\n" +
                                 "    \"name\": \"text-to-date-list\",\n" +
                                 "    \"values\": [\n" +
                                 "      {\n" +
@@ -12550,8 +12566,8 @@ public final class SpreadsheetHttpServerTest implements PublicClassTesting<Sprea
                                 "        \"type\": \"walkingkooka.datetime.LocalDateList\"\n" +
                                 "      }\n" +
                                 "    ]\n" +
-                                "  },\n" +
-                                "  {\n",
+                                "  },\n",
+                                "  {\n" +
                                 "    \"name\": \"text-to-date-time-list\",\n" +
                                 "    \"values\": [\n" +
                                 "      {\n" +
@@ -12559,8 +12575,8 @@ public final class SpreadsheetHttpServerTest implements PublicClassTesting<Sprea
                                 "        \"type\": \"walkingkooka.datetime.LocalDateTimeList\"\n" +
                                 "      }\n" +
                                 "    ]\n" +
-                                "  },\n" +
-                                "  {\n",
+                                "  },\n",
+                                "  {\n" +
                                 "    \"name\": \"text-to-environment\",\n" +
                                 "    \"values\": [\n" +
                                 "      {\n" +
@@ -12568,8 +12584,8 @@ public final class SpreadsheetHttpServerTest implements PublicClassTesting<Sprea
                                 "        \"type\": \"walkingkooka.environment.Environment\"\n" +
                                 "      }\n" +
                                 "    ]\n" +
-                                "  },\n" +
-                                "  {\n",
+                                "  },\n",
+                                "  {\n" +
                                 "    \"name\": \"text-to-environment-value-name\",\n" +
                                 "    \"values\": [\n" +
                                 "      {\n" +
@@ -12577,8 +12593,8 @@ public final class SpreadsheetHttpServerTest implements PublicClassTesting<Sprea
                                 "        \"type\": \"walkingkooka.environment.EnvironmentValueName\"\n" +
                                 "      }\n" +
                                 "    ]\n" +
-                                "  },\n" +
-                                "  {\n",
+                                "  },\n",
+                                "  {\n" +
                                 "    \"name\": \"text-to-line-ending\",\n" +
                                 "    \"values\": [\n" +
                                 "      {\n" +
@@ -12614,8 +12630,8 @@ public final class SpreadsheetHttpServerTest implements PublicClassTesting<Sprea
                                 "        \"type\": \"walkingkooka.text.LineEnding\"\n" +
                                 "      }\n" +
                                 "    ]\n" +
-                                "  },\n" +
-                                "  {\n",
+                                "  },\n",
+                                "  {\n" +
                                 "    \"name\": \"text-to-number-list\",\n" +
                                 "    \"values\": [\n" +
                                 "      {\n" +
@@ -12623,8 +12639,8 @@ public final class SpreadsheetHttpServerTest implements PublicClassTesting<Sprea
                                 "        \"type\": \"walkingkooka.math.NumberList\"\n" +
                                 "      }\n" +
                                 "    ]\n" +
-                                "  },\n" +
-                                "  {\n",
+                                "  },\n",
+                                "  {\n" +
                                 "    \"name\": \"text-to-path\",\n" +
                                 "    \"values\": [\n" +
                                 "      {\n" +
@@ -12632,8 +12648,8 @@ public final class SpreadsheetHttpServerTest implements PublicClassTesting<Sprea
                                 "        \"type\": \"java.nio.file.Path\"\n" +
                                 "      }\n" +
                                 "    ]\n" +
-                                "  },\n" +
-                                "  {\n",
+                                "  },\n",
+                                "  {\n" +
                                 "    \"name\": \"text-to-pipe-string-list\",\n" +
                                 "    \"values\": [\n" +
                                 "      {\n" +
@@ -12641,8 +12657,8 @@ public final class SpreadsheetHttpServerTest implements PublicClassTesting<Sprea
                                 "        \"type\": \"walkingkooka.collect.list.PipeStringList\"\n" +
                                 "      }\n" +
                                 "    ]\n" +
-                                "  },\n" +
-                                "  {\n",
+                                "  },\n",
+                                "  {\n" +
                                 "    \"name\": \"text-to-semi-colon-string-list\",\n" +
                                 "    \"values\": [\n" +
                                 "      {\n" +
@@ -12650,8 +12666,8 @@ public final class SpreadsheetHttpServerTest implements PublicClassTesting<Sprea
                                 "        \"type\": \"walkingkooka.collect.list.SemiColonStringList\"\n" +
                                 "      }\n" +
                                 "    ]\n" +
-                                "  },\n" +
-                                "  {\n",
+                                "  },\n",
+                                "  {\n" +
                                 "    \"name\": \"text-to-storage-path\",\n" +
                                 "    \"values\": [\n" +
                                 "      {\n" +
@@ -12659,8 +12675,8 @@ public final class SpreadsheetHttpServerTest implements PublicClassTesting<Sprea
                                 "        \"type\": \"walkingkooka.storage.StoragePath\"\n" +
                                 "      }\n" +
                                 "    ]\n" +
-                                "  },\n" +
-                                "  {\n",
+                                "  },\n",
+                                "  {\n" +
                                 "    \"name\": \"text-to-string-list\",\n" +
                                 "    \"values\": [\n" +
                                 "      {\n" +
@@ -12668,8 +12684,8 @@ public final class SpreadsheetHttpServerTest implements PublicClassTesting<Sprea
                                 "        \"type\": \"walkingkooka.collect.list.StringList\"\n" +
                                 "      }\n" +
                                 "    ]\n" +
-                                "  },\n" +
-                                "  {\n",
+                                "  },\n",
+                                "  {\n" +
                                 "    \"name\": \"text-to-time-list\",\n" +
                                 "    \"values\": [\n" +
                                 "      {\n" +
@@ -12677,8 +12693,8 @@ public final class SpreadsheetHttpServerTest implements PublicClassTesting<Sprea
                                 "        \"type\": \"walkingkooka.datetime.LocalTimeList\"\n" +
                                 "      }\n" +
                                 "    ]\n" +
-                                "  },\n" +
-                                "  {\n",
+                                "  },\n",
+                                "  {\n" +
                                 "    \"name\": \"text-to-tsv-string-list\",\n" +
                                 "    \"values\": [\n" +
                                 "      {\n" +
@@ -12686,8 +12702,8 @@ public final class SpreadsheetHttpServerTest implements PublicClassTesting<Sprea
                                 "        \"type\": \"walkingkooka.collect.list.TsvStringList\"\n" +
                                 "      }\n" +
                                 "    ]\n" +
-                                "  },\n" +
-                                "  {\n",
+                                "  },\n",
+                                "  {\n" +
                                 "    \"name\": \"to-color-properties\",\n" +
                                 "    \"values\": [\n" +
                                 "      {\n" +
@@ -12695,8 +12711,8 @@ public final class SpreadsheetHttpServerTest implements PublicClassTesting<Sprea
                                 "        \"type\": \"walkingkooka.color.ColorProperties\"\n" +
                                 "      }\n" +
                                 "    ]\n" +
-                                "  },\n" +
-                                "  {\n",
+                                "  },\n",
+                                "  {\n" +
                                 "    \"name\": \"value\",\n" +
                                 "    \"values\": [\n" +
                                 "      {\n" +
