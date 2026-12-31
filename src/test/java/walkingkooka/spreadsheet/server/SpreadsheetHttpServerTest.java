@@ -12185,6 +12185,25 @@ public final class SpreadsheetHttpServerTest implements PublicClassTesting<Sprea
                                 "    ]\n" +
                                 "  },\n",
                                 "  {\n" +
+                                "    \"name\": \"storage-value-to-multi-line-text-expression\",\n" +
+                                "    \"values\": [\n" +
+                                "      {\n" +
+                                "        \"value\": {\n" +
+                                "          \"type\": \"storage-value\",\n" +
+                                "          \"value\": {\n" +
+                                "            \"path\": \"/formula.expression.txt\",\n" +
+                                "            \"value\": {\n" +
+                                "              \"type\": \"value-expression\",\n" +
+                                "              \"value\": \"Expression String Value\"\n" +
+                                "            },\n" +
+                                "            \"contentType\": \"text/expression\"\n" +
+                                "          }\n" +
+                                "        },\n" +
+                                "        \"type\": \"walkingkooka.text.MultiLineText\"\n" +
+                                "      }\n" +
+                                "    ]\n" +
+                                "  },\n",
+                                "  {\n" +
                                 "    \"name\": \"storage-value-to-storage-binary-binary\",\n" +
                                 "    \"values\": [\n" +
                                 "      {\n" +
