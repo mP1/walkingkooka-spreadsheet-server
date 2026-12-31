@@ -12204,6 +12204,27 @@ public final class SpreadsheetHttpServerTest implements PublicClassTesting<Sprea
                                 "    ]\n" +
                                 "  },\n",
                                 "  {\n" +
+                                "    \"name\": \"storage-value-to-multi-line-text-json\",\n" +
+                                "    \"values\": [\n" +
+                                "      {\n" +
+                                "        \"value\": {\n" +
+                                "          \"type\": \"storage-value\",\n" +
+                                "          \"value\": {\n" +
+                                "            \"path\": \"/file1/file2.json\",\n" +
+                                "            \"value\": {\n" +
+                                "              \"type\": \"json\",\n" +
+                                "              \"value\": {\n" +
+                                "                \"hello\": \"world\"\n" +
+                                "              }\n" +
+                                "            },\n" +
+                                "            \"contentType\": \"application/json\"\n" +
+                                "          }\n" +
+                                "        },\n" +
+                                "        \"type\": \"walkingkooka.text.MultiLineText\"\n" +
+                                "      }\n" +
+                                "    ]\n" +
+                                "  },\n",
+                                "  {\n" +
                                 "    \"name\": \"storage-value-to-storage-binary-binary\",\n" +
                                 "    \"values\": [\n" +
                                 "      {\n" +
