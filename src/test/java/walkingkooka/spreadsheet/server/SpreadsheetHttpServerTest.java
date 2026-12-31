@@ -12225,6 +12225,24 @@ public final class SpreadsheetHttpServerTest implements PublicClassTesting<Sprea
                                 "    ]\n" +
                                 "  },\n",
                                 "  {\n" +
+                                "    \"name\": \"storage-value-to-multi-line-text-pipe-string-list\",\n" +
+                                "    \"values\": [\n" +
+                                "      {\n" +
+                                "        \"value\": {\n" +
+                                "          \"type\": \"storage-value\",\n" +
+                                "          \"value\": {\n" +
+                                "            \"path\": \"/file1/file2.psv\",\n" +
+                                "            \"value\": {\n" +
+                                "              \"type\": \"pipe-string-list\",\n" +
+                                "              \"value\": \"Pipe 1|Pipe 2\"\n" +
+                                "            }\n" +
+                                "          }\n" +
+                                "        },\n" +
+                                "        \"type\": \"walkingkooka.text.MultiLineText\"\n" +
+                                "      }\n" +
+                                "    ]\n" +
+                                "  },\n",
+                                "  {\n" +
                                 "    \"name\": \"storage-value-to-storage-binary-binary\",\n" +
                                 "    \"values\": [\n" +
                                 "      {\n" +
