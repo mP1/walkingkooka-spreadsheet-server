@@ -474,6 +474,11 @@ public abstract class SpreadsheetDeltaHateosResourceHandlerTestCase2<H extends S
             public ProviderContext providerContext() {
                 return PROVIDER_CONTEXT;
             }
+
+            @Override
+            public boolean isDebugEnabled() {
+                return false;
+            }
         };
     }
 }
